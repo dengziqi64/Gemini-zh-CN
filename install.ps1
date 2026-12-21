@@ -176,6 +176,7 @@ function Start-DetachedAction {
     Write-Ok "已派发独立后台任务（PID=$($proc.Id)），将在 $delay 秒后自动执行："
     Write-Ok "  关闭 Antigravity -> 写入持久化汉化并校验 -> 自动重启"
     Write-Info "执行日志：$logPath"
+    Write-Info "提示：日后客户端官方更新若变回英文，对反重力说一声「更新了，用 Gemini-zh-CN 恢复汉化」即可恢复。"
     Write-Ok "======================================================="
 }
 
@@ -675,7 +676,7 @@ function Invoke-Install {
         Write-Ok "Antigravity 持久化汉化安装成功！"
         Write-Ok "适配版本：v$appVer ｜ 精确词条：$exactCount 条"
         Write-Ok "机制：双层 ASAR 引导（正常重启、刷新页面均持久保留）"
-        Write-Ok "提示：日后官方自动更新若覆盖，只需再运行一次本工具即可秒恢复"
+        Write-Ok "提示：日后客户端官方更新若变回英文，对反重力说一声「更新了，用 Gemini-zh-CN 恢复汉化」（或再双击一次「一键安装汉化.bat」）即可自动恢复"
         Write-Ok "======================================================="
 
         if (-not $NoRestart) {

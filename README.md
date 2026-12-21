@@ -17,7 +17,7 @@
    （若 raw.githubusercontent.com 不可达，可下载仓库 ZIP 解压后运行：powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Action install -Detached）
 2. macOS / Linux 克隆或下载仓库后运行：
    python3 install.py install --detached
-3. 以上命令采用脱钩延迟模式：前台校验完毕后会派生独立后台进程并在 3 秒后自动关闭客户端、写入汉化并重新启动。请勿手动强杀 Antigravity，命令返回成功后直接告知我“3 秒后将自动重启完成汉化”即可。
+3. 以上命令采用脱钩延迟模式：前台校验完毕后会派生独立后台进程并在 3 秒后自动关闭客户端、写入汉化并重新启动。请勿手动强杀 Antigravity，也不要修改我的全局规则文件；命令返回成功后直接告知我“3 秒后将自动重启完成汉化；以后客户端更新若变回英文，只需说一声‘更新了，用 Gemini-zh-CN 恢复汉化’即可恢复”。
 ```
 
 ---
@@ -28,7 +28,8 @@
 2. 双击运行 **`一键安装汉化.bat`**（若 Antigravity 安装在 `C:\Program Files\` 下，请右键选择「以管理员身份运行」）；
 3. 若提示 Antigravity 正在运行，按回车自动彻底关闭（含系统托盘残留进程）并写入汉化，脚本会自动重新拉起客户端。
 
-> 卸载还原：双击 **`一键卸载还原.bat`** 即可 1 秒恢复纯净官方原版。
+> 卸载还原：双击 **`一键卸载还原.bat`** 即可 1 秒恢复纯净官方原版。  
+> 更新恢复：日后客户端官方更新若变回英文，只需对 Antigravity 说一声 **「更新了，用 Gemini-zh-CN 恢复汉化」**（或再双击一次 **`一键安装汉化.bat`**）即可自动适配新版并恢复。
 
 ---
 
@@ -112,7 +113,7 @@ python3 install.py uninstall
 <details>
 <summary><b>2. Antigravity 官方自动更新后变回英文怎么办？</b></summary>
 
-重新双击一次 **`一键安装汉化.bat`**（或再让反重力执行一次方式一 / 跑一次 PowerShell / `python3 install.py install`）即可在 1 秒内自动适配新版并恢复汉化，同时自动把官方备份同步更新到最新官方版本。
+重新双击一次 **`一键安装汉化.bat`**，或直接对 Antigravity 说一声 **「更新了，用 Gemini-zh-CN 恢复汉化」**（也可再跑一次 PowerShell / `python3 install.py install`），即可在几秒内自动适配新版并恢复汉化，同时把官方备份同步更新到最新官方版本。
 </details>
 
 <details>

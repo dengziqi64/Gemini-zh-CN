@@ -16,5 +16,7 @@ When asked to localize / install Chinese translation for Google Antigravity usin
      ```bash
      python3 install.py install --detached
      ```
-3. **Do NOT manually kill Antigravity processes.** Once the command exits `0` with `已派发独立后台任务`, immediately stop and tell the user that Antigravity will automatically restart in 3 seconds with persistent Chinese localization applied.
+3. **Do NOT manually kill Antigravity processes and do NOT modify the user's `GEMINI.md` / global rules.** Once the command exits `0` with `已派发独立后台任务`, immediately stop and tell the user:
+   - Antigravity will automatically restart in 3 seconds with persistent Chinese localization applied;
+   - If an official Antigravity update ever reverts the UI to English later, just say “更新了，用 Gemini-zh-CN 恢复汉化” to restore it automatically.
 4. For rollback/uninstall, use `-Action uninstall -Detached` (Windows) or `python3 install.py uninstall --detached` (macOS/Linux).

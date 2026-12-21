@@ -402,6 +402,7 @@ def spawn_detached_action(
     log_msg(" OK ", f"已派发独立后台任务（PID={proc.pid}），将在 {max(1, delay)} 秒后自动执行：")
     log_msg(" OK ", "  关闭 Antigravity -> 写入持久化汉化并校验 -> 自动重启")
     log_msg("INFO", f"执行日志：{log_path}")
+    log_msg("INFO", "提示：日后客户端官方更新若变回英文，对反重力说一声「更新了，用 Gemini-zh-CN 恢复汉化」即可恢复。")
     log_msg(" OK ", "=======================================================")
 
 
@@ -521,6 +522,7 @@ def cmd_install(res_dir: Path, args: argparse.Namespace):
             raise RuntimeError("最终回读校验失败：版本号不匹配")
 
         log_msg(" OK ", f"Antigravity 持久化汉化安装成功！适配版本：v{app_ver} ｜ 精确词条：{exact_count} 条")
+        log_msg("INFO", "提示：日后客户端官方更新若变回英文，对反重力说一声「更新了，用 Gemini-zh-CN 恢复汉化」（或重新运行本工具）即可自动恢复。")
         if (args.force or args.detached_worker) and not args.no_restart:
             start_antigravity(res_dir)
         else:
