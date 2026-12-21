@@ -45,41 +45,6 @@
     window.__ANTIGRAVITY_EXACT_LOWER__ = null;
     window.__ANTIGRAVITY_PREFIX_ENTRIES__ = null;
 
-
-
-    // Ensure blockquotes and callout alerts don't render with glaring opaque white backgrounds
-
-    try {
-
-        var bqStyle = document.getElementById("antigravity-ui-patch");
-
-        if (!bqStyle) {
-
-            bqStyle = document.createElement("style");
-
-            bqStyle.id = "antigravity-ui-patch";
-
-            bqStyle.textContent = "blockquote:not(.markdown-alert){background-color:rgba(255,255,255,0.08)!important;border-left:4px solid rgba(255,180,160,0.8)!important;border-radius:8px!important;padding:0.6rem 1rem!important;margin:0.8rem 0!important;color:#f1f5f9!important;}blockquote:not(.markdown-alert) *{color:inherit!important;}";
-
-            document.head.appendChild(bqStyle);
-
-        }
-
-    } catch (e) {}
-
-    // Proactively enforce completely transparent #00000000 titlebar overlay controls
-    try {
-        if (window.electronNative && typeof window.electronNative.setTitleBarOverlay === "function") {
-            window.electronNative.setTitleBarOverlay({
-                color: "#00000000",
-                symbolColor: "#f8fafc",
-                height: 30
-            });
-        }
-    } catch (e) {}
-
-
-
     if (window.__antigravity_observer) {
 
         try {
