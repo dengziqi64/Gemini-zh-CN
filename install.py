@@ -32,6 +32,7 @@ CUSTOM_BOOTSTRAP_MARKER = ".custom_bootstrap.json"
 BACKUP_NAME = "app.asar.official.bak"
 ORIG_ASAR_NAME = "_app.asar"
 DEFAULT_REPO_RAW = "https://raw.githubusercontent.com/dengziqi64/Gemini-zh-CN/main"
+FALLBACK_CDN_RAW = "https://cdn.jsdelivr.net/gh/dengziqi64/Gemini-zh-CN@main"
 REQUIRED_ASSETS = ("full_i18n_data.json", "i18n_runner.js", "bootstrap_index.js")
 
 _ACTIVE_LOG_FILE: Path | None = None
@@ -108,7 +109,14 @@ def write_bootstrap_asar(out_path: Path, file_bytes_map: dict):
             tmp_path.unlink(missing_ok=True)
             raise RuntimeError(f"ASAR 回读校验失败：缺少条目 {k}")
 
-    os.replace(tmp_path, out_path)
+    for attempt in range(1, 7):
+        try:
+            os.replace(tmp_path, out_path)
+            return
+        except OSError:
+            if attempt >= 6:
+                raise
+            time.sleep(0.3)
 
 
 def check_dir_writable(res_dir: Path):
@@ -190,15 +198,27 @@ def resolve_assets(repo_base: str):
         return script_dir, False
 
     tmp_dir = Path(tempfile.mkdtemp(prefix="gemini-zh-cn-"))
-    log_msg("INFO", "本地未找到完整词库文件，正在从 GitHub 下载...")
-    try:
-        for name in REQUIRED_ASSETS:
-            url = f"{repo_base.rstrip('/')}/{name}"
-            urllib.request.urlretrieve(url, tmp_dir / name)
-    except Exception as exc:
-        shutil.rmtree(tmp_dir, ignore_errors=True)
-        raise RuntimeError(f"下载汉化资源失败：{exc}") from exc
-    return tmp_dir, True
+    mirrors = [repo_base.rstrip("/")]
+    if mirrors[0] != FALLBACK_CDN_RAW:
+        mirrors.append(FALLBACK_CDN_RAW)
+
+    log_msg("INFO", "本地未找到完整词库文件，正在下载汉化资源...")
+    last_exc: Exception | None = None
+    for base in mirrors:
+        try:
+            for name in REQUIRED_ASSETS:
+                url = f"{base}/{name}"
+                req = urllib.request.Request(url, headers={"User-Agent": "Gemini-zh-CN-Installer/1.0"})
+                with urllib.request.urlopen(req, timeout=12) as resp:
+                    (tmp_dir / name).write_bytes(resp.read())
+            log_msg(" OK ", f"汉化资源下载完成（源：{base}）")
+            return tmp_dir, True
+        except Exception as exc:
+            last_exc = exc
+            log_msg("WARN", f"下载源失败（{base}）：{exc}")
+
+    shutil.rmtree(tmp_dir, ignore_errors=True)
+    raise RuntimeError(f"所有下载源均失败：{last_exc}") from last_exc
 
 
 def check_js_syntax(files: list[Path]):

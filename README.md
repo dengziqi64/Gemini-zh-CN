@@ -40,7 +40,7 @@
 irm https://raw.githubusercontent.com/dengziqi64/Gemini-zh-CN/main/get.ps1 | iex
 ```
 
-> 国内直连 `raw.githubusercontent.com` 若超时，请开启代理或改用上方「方式二」下载 ZIP 解压后双击运行。
+> 内置并发极速下载与 **jsDelivr CDN 自动回退**；若网络完全受限，可改用上方「方式二」下载 ZIP 解压后双击运行。
 
 常用参数（本地目录可直接传 `install.ps1` 参数）：
 
@@ -130,7 +130,8 @@ python3 install.py uninstall
 
 ```text
 Gemini-zh-CN/
-├── get.ps1                # Windows 纯 ASCII 无 BOM 远程在线安装入口（irm | iex 专用）
+├── AGENTS.md              # AI 智能体极速执行指南（免翻源码，一步脱钩安装）
+├── get.ps1                # Windows 纯 ASCII 无 BOM 远程并发入口（含 jsDelivr CDN 回退）
 ├── 一键安装汉化.bat       # Windows 零依赖双击安装 / 更新恢复
 ├── 一键卸载还原.bat       # Windows 一键还原官方原版
 ├── install.ps1            # Windows PowerShell 5.1 核心安装器（纯原生，支持 -Detached）

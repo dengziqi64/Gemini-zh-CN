@@ -14,6 +14,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+$ProgressPreference = "SilentlyContinue"
 Add-Type -AssemblyName System.Runtime.Serialization
 Add-Type -AssemblyName System.Xml
 [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
@@ -23,6 +24,7 @@ $BOOTSTRAP_MARKER = ".zh_cn_bootstrap.json"
 $CUSTOM_BOOTSTRAP_MARKER = ".custom_bootstrap.json"
 $BACKUP_NAME = "app.asar.official.bak"
 $ORIG_ASAR_NAME = "_app.asar"
+$FALLBACK_CDN_BASE = "https://cdn.jsdelivr.net/gh/dengziqi64/Gemini-zh-CN@main"
 $script:ActiveLogFile = if ($DetachedWorker -and $LogFile) { $LogFile } else { "" }
 
 function Read-JsonXmlDocument {
@@ -69,6 +71,24 @@ function Write-Info($msg) { Write-LogLine "INFO" $msg; Write-Host "[INFO] $msg" 
 function Write-Ok($msg)   { Write-LogLine " OK " $msg; Write-Host "[ OK ] $msg" -ForegroundColor Green }
 function Write-Warn($msg) { Write-LogLine "WARN" $msg; Write-Host "[WARN] $msg" -ForegroundColor Yellow }
 function Write-Err($msg)  { Write-LogLine "FAIL" $msg; Write-Host "[FAIL] $msg" -ForegroundColor Red }
+
+function Invoke-WithRetry {
+    param(
+        [scriptblock]$ScriptBlock,
+        [int]$MaxAttempts = 6,
+        [int]$DelayMs = 300,
+        [string]$Label = "文件操作"
+    )
+    for ($attempt = 1; $attempt -le $MaxAttempts; $attempt++) {
+        try {
+            return (& $ScriptBlock)
+        } catch {
+            if ($attempt -ge $MaxAttempts) { throw }
+            Write-Warn "$Label 遇到短暂占用（第 $attempt/$MaxAttempts 次），${DelayMs}ms 后自动重试..."
+            Start-Sleep -Milliseconds $DelayMs
+        }
+    }
+}
 
 function Test-DirectoryWritable {
     param([string]$Dir)
@@ -193,6 +213,31 @@ function Find-AntigravityResources {
         if ($c -and (Test-Path (Join-Path $c "app.asar"))) { return $c }
     }
 
+    # 3. Windows Uninstall registry lookup (supports custom drives like D:\Antigravity)
+    $regRoots = @(
+        "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*",
+        "HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*",
+        "HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*"
+    )
+    foreach ($rk in $regRoots) {
+        try {
+            $entries = Get-ItemProperty -Path $rk -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -like "*Antigravity*" }
+            foreach ($e in $entries) {
+                $dirs = @()
+                if ($e.InstallLocation) { $dirs += $e.InstallLocation.Trim('"').TrimEnd('\', '/') }
+                if ($e.DisplayIcon) {
+                    $iconPath = ($e.DisplayIcon -split ',')[0].Trim('"')
+                    if ($iconPath) { $dirs += (Split-Path $iconPath -Parent) }
+                }
+                foreach ($d in $dirs) {
+                    if (-not $d) { continue }
+                    $candRes = Join-Path $d "resources"
+                    if (Test-Path (Join-Path $candRes "app.asar")) { return $candRes }
+                }
+            }
+        } catch {}
+    }
+
     throw "未能自动找到 Antigravity 安装目录。请手动指定：.\install.ps1 -Action $Action -ResourcesDir `"你的安装目录\resources`""
 }
 
@@ -314,10 +359,12 @@ function Write-BootstrapAsar {
             }
         }
 
-        if (Test-Path $OutPath) {
-            Remove-Item $OutPath -Force
+        Invoke-WithRetry -Label "替换 app.asar" -ScriptBlock {
+            if (Test-Path $OutPath) {
+                Remove-Item $OutPath -Force
+            }
+            Move-Item -Path $tmpOut -Destination $OutPath -Force
         }
-        Move-Item -Path $tmpOut -Destination $OutPath -Force
     } finally {
         $msPayload.Dispose()
     }
@@ -338,22 +385,59 @@ function Resolve-SourceAssets {
         }
     }
 
-    # Remote download mode (for one-line PowerShell install)
+    # Remote concurrent download mode with automatic jsDelivr CDN fallback
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+    [Net.ServicePointManager]::DefaultConnectionLimit = 16
     $tmpDir = Join-Path $env:TEMP ("gemini-zh-cn-" + [guid]::NewGuid().ToString("N").Substring(0, 8))
     New-Item -ItemType Directory -Path $tmpDir -Force | Out-Null
-    Write-Info "正在从 GitHub 下载最新汉化资源..."
-    foreach ($f in $needed) {
-        $url = "$BaseUrl/$f"
-        $dst = Join-Path $tmpDir $f
+
+    $mirrors = @($BaseUrl.TrimEnd('/'))
+    if ($mirrors[0] -ne $FALLBACK_CDN_BASE) { $mirrors += $FALLBACK_CDN_BASE }
+
+    Write-Info "正在并发下载最新汉化资源..."
+    $downloaded = $false
+    $lastErr = ""
+    foreach ($mirror in $mirrors) {
+        $clients = @()
+        $tasks = @()
         try {
-            Invoke-WebRequest -Uri $url -OutFile $dst -UseBasicParsing -TimeoutSec 30
+            foreach ($f in $needed) {
+                $dst = Join-Path $tmpDir $f
+                if (Test-Path $dst) { Remove-Item -Path $dst -Force -ErrorAction SilentlyContinue }
+                $wc = New-Object System.Net.WebClient
+                $wc.Headers.Add("User-Agent", "Gemini-zh-CN-Installer/1.0")
+                $clients += $wc
+                $tasks += $wc.DownloadFileTaskAsync([uri]("$mirror/$f"), $dst)
+            }
+            $all = [System.Threading.Tasks.Task]::WhenAll([System.Threading.Tasks.Task[]]$tasks)
+            if (-not $all.Wait(12000)) {
+                foreach ($c in $clients) { try { $c.CancelAsync() } catch {} }
+                throw "下载超时（12s）：$mirror"
+            }
+            if ($all.IsFaulted) {
+                $msg = if ($all.Exception -and $all.Exception.InnerException) { $all.Exception.InnerException.Message } else { "下载失败" }
+                throw $msg
+            }
+            foreach ($f in $needed) {
+                $dst = Join-Path $tmpDir $f
+                if (-not (Test-Path $dst) -or (Get-Item $dst).Length -le 0) {
+                    throw "文件为空或缺失：$f"
+                }
+            }
+            Write-Ok "汉化资源下载完成（源：$mirror）"
+            $downloaded = $true
+            break
         } catch {
-            Remove-Item $tmpDir -Recurse -Force -ErrorAction SilentlyContinue
-            throw "下载失败：$url`n请检查网络或代理设置，或直接从 GitHub 下载仓库 ZIP 解压后双击「一键安装汉化.bat」。`n详情：$($_.Exception.Message)"
+            $lastErr = $_.Exception.Message
+            Write-Warn "下载源失败（$mirror）：$lastErr"
+        } finally {
+            foreach ($c in $clients) { try { $c.Dispose() } catch {} }
         }
     }
-    Write-Ok "汉化资源下载完成"
+    if (-not $downloaded) {
+        Remove-Item $tmpDir -Recurse -Force -ErrorAction SilentlyContinue
+        throw "所有下载源均失败：$lastErr`n请检查网络或代理设置，或直接从 GitHub 下载仓库 ZIP 解压后双击「一键安装汉化.bat」。"
+    }
     return @{ Dir = $tmpDir; IsTemp = $true }
 }
 
@@ -518,8 +602,10 @@ function Invoke-Install {
         if (-not $isAlreadyBootstrap) {
             # Fresh install OR post-auto-update official app.asar
             Write-Info "检测到官方原版 app.asar，正在备份原件并建立双层引导..."
-            Copy-Item -Path $appAsar -Destination $bakAsar -Force
-            Copy-Item -Path $appAsar -Destination $origAsar -Force
+            Invoke-WithRetry -Label "备份官方 app.asar" -ScriptBlock {
+                Copy-Item -Path $appAsar -Destination $bakAsar -Force
+                Copy-Item -Path $appAsar -Destination $origAsar -Force
+            }
             Write-Ok "已保存官方原版备份：$BACKUP_NAME"
         } else {
             Write-Info "检测到已安装双层引导，正在刷新词库与引导层..."
@@ -639,7 +725,9 @@ function Invoke-Uninstall {
         if (Test-AsarHasTopFile -FilesNode $srcMeta.FilesNode -FileName $BOOTSTRAP_MARKER) {
             throw "备份文件异常（仍为引导层），中止还原。"
         }
-        Copy-Item -Path $restoreSrc -Destination $appAsar -Force
+        Invoke-WithRetry -Label "还原官方 app.asar" -ScriptBlock {
+            Copy-Item -Path $restoreSrc -Destination $appAsar -Force
+        }
         Write-Ok "已将 app.asar 还原为纯净官方原版"
     } else {
         Write-Info "当前 app.asar 已是官方原版，正在清理残留汉化文件..."
