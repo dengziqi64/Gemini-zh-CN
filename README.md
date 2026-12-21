@@ -1,16 +1,6 @@
 # Google Antigravity 简体中文持久化汉化包 (`Gemini-zh-CN`)
 
-专为 Google Antigravity 桌面客户端打造的**零依赖、双层 ASAR 持久化汉化方案**，解决常见“汉化后重启消失”“刷新变回英文”“暗色样式破坏浅色主题”“下拉菜单点不动”“让 AI 自己装却卡死/闪退断线”等痛点。
-
-## 核心特性
-
-- **零环境依赖（Windows 开箱即用）**：基于 Windows 原生 PowerShell 5.1 与自研 ASAR 打包器，**无需安装 Node.js、Python 或任何第三方包**，解压双击即可完成。
-- **真正持久化，重启 / F5 刷新不失效**：采用「官方原包 `_app.asar` + 极薄引导层 `app.asar`」双层引导机制，通过主进程 `app.on('web-contents-created')` 全生命周期挂载，不改动原包体积与 `app.asar.unpacked`，安全可靠。
-- **支持 Antigravity AI 自助脱钩安装（`-Detached` / `--detached`）**：专为「让反重力自己给自己装汉化」设计——前台完成目录、权限、词库与语法校验后，派生独立脱钩进程延迟 3 秒再关闭客户端、写入汉化并自动重启，不卡回车、不因提前杀进程而中断。
-- **亮色 / 暗色主题原生兼容**：纯翻译注入，不强行覆盖主题样式或标题栏按钮颜色。
-- **1,950+ 精确词条 + 88 条动态规则**：覆盖菜单栏（含 `&` 快捷键匹配）、常规/模型设置、额度与思考强度提示、MCP/插件面板、远程智能体与环境变量、语音录制、SSH 主机等（已适配至 Antigravity v2.42+）。
-- **防误伤 & 防卡死**：严格隔离代码块、终端、编辑器、聊天正文、命令行与路径；内置受控组件反向映射（`Map.prototype` 桥接），杜绝下拉菜单假死；`MutationObserver` 采用 `requestAnimationFrame` 批处理，无输入卡顿。
-- **权限预检、自动备份与防误覆盖保护**：写前校验目录权限（不会白关软件），自动备份官方原包为 `app.asar.official.bak`，检测第三方/自定义引导层（`.custom_bootstrap.json`）自动中止防误覆，失败自动回滚，支持一键彻底还原。
+零依赖、双层 ASAR 持久化汉化方案：重启 / F5 刷新不失效、亮暗主题原生兼容、下拉菜单不假死，支持 **Antigravity AI 自动脱钩安装**与 **Windows 一键双击**。
 
 ---
 
@@ -18,7 +8,7 @@
 
 ### 方式一：让 Antigravity（反重力 AI）自己全自动安装（最省事）
 
-直接打开英文版 Antigravity，把下面这段话原样发给它，最多点一次允许执行命令，3 秒后客户端会自动重启成持久化中文版：
+打开英文版 Antigravity，直接把下面这段话发给它，最多点一次允许执行命令，3 秒后客户端会自动重启成持久化中文版：
 
 ```text
 请使用 https://github.com/dengziqi64/Gemini-zh-CN 为本机 Antigravity 客户端安装持久化简体中文汉化（禁止做临时 DevTools/内存热注入）：
@@ -52,7 +42,7 @@ irm https://raw.githubusercontent.com/dengziqi64/Gemini-zh-CN/main/get.ps1 | iex
 
 > 国内直连 `raw.githubusercontent.com` 若超时，请开启代理或改用上方「方式二」下载 ZIP 解压后双击运行。
 
-常用参数（在线入口可通过环境变量透传，本地目录可直接传 `install.ps1` 参数）：
+常用参数（本地目录可直接传 `install.ps1` 参数）：
 
 ```powershell
 # 查看当前汉化状态
@@ -90,6 +80,18 @@ python3 install.py uninstall
 > 1. 兼容 macOS 系统自带 Python 3.9+，无需额外安装依赖；
 > 2. 安装后请彻底退出 Antigravity（按 `Cmd + Q`）再重新打开（使用 `--detached` 会自动退出并重开）；
 > 3. 修改 `/Applications/Antigravity.app/Contents/Resources/app.asar` 后，在部分开启严格 Gatekeeper / Apple Silicon 签名校验的 macOS 环境上，若提示应用已损坏或无法打开，可运行 `codesign --force --deep --sign - /Applications/Antigravity.app` 重签，或执行 `python3 install.py uninstall` 还原原版。
+
+---
+
+## 核心特性
+
+- **零环境依赖（Windows 开箱即用）**：基于 Windows 原生 PowerShell 5.1 与自研 ASAR 打包器，**无需安装 Node.js、Python 或任何第三方包**，解压双击即可完成。
+- **真正持久化，重启 / F5 刷新不失效**：采用「官方原包 `_app.asar` + 极薄引导层 `app.asar`」双层引导机制，通过主进程 `app.on('web-contents-created')` 全生命周期挂载，不改动原包体积与 `app.asar.unpacked`，安全可靠。
+- **支持 Antigravity AI 自助脱钩安装（`-Detached` / `--detached`）**：前台完成目录、权限、词库与语法校验后，派生独立脱钩进程延迟 3 秒再关闭客户端、写入汉化并自动重启，不卡回车、不因提前杀进程而中断。
+- **亮色 / 暗色主题原生兼容**：纯翻译注入，不强行覆盖主题样式或标题栏按钮颜色。
+- **1,950+ 精确词条 + 88 条动态规则**：覆盖菜单栏（含 `&` 快捷键匹配）、常规/模型设置、额度与思考强度提示、MCP/插件面板、远程智能体与环境变量、语音录制、SSH 主机等（已适配至 Antigravity v2.42+）。
+- **防误伤 & 防卡死**：严格隔离代码块、终端、编辑器、聊天正文、命令行与路径；内置受控组件反向映射（`Map.prototype` 桥接），杜绝下拉菜单假死；`MutationObserver` 采用 `requestAnimationFrame` 批处理，无输入卡顿。
+- **权限预检、自动备份与防误覆盖保护**：写前校验目录权限（不会白关软件），自动备份官方原包为 `app.asar.official.bak`，检测第三方/自定义引导层（`.custom_bootstrap.json`）自动中止防误覆，失败自动回滚，支持一键彻底还原。
 
 ---
 
