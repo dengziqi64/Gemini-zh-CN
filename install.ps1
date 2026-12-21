@@ -5,7 +5,12 @@ param(
     [string]$ResourcesDir = "",
     [string]$RepoBaseUrl = "https://raw.githubusercontent.com/dengziqi64/Gemini-zh-CN/main",
     [switch]$NoRestart,
-    [switch]$Force
+    [switch]$Force,
+    [switch]$Detached,
+    [int]$DelaySeconds = 3,
+    [string]$LogFile = "",
+    [switch]$DetachedWorker,
+    [string]$CleanupDir = ""
 )
 
 $ErrorActionPreference = "Stop"
@@ -15,8 +20,10 @@ Add-Type -AssemblyName System.Xml
 $Utf8NoBom = [System.Text.UTF8Encoding]::new($false)
 
 $BOOTSTRAP_MARKER = ".zh_cn_bootstrap.json"
+$CUSTOM_BOOTSTRAP_MARKER = ".custom_bootstrap.json"
 $BACKUP_NAME = "app.asar.official.bak"
 $ORIG_ASAR_NAME = "_app.asar"
+$script:ActiveLogFile = if ($DetachedWorker -and $LogFile) { $LogFile } else { "" }
 
 function Read-JsonXmlDocument {
     param([byte[]]$Bytes)
@@ -48,10 +55,109 @@ function Get-JsonChildNode {
     return $null
 }
 
-function Write-Info($msg) { Write-Host "[INFO] $msg" -ForegroundColor Cyan }
-function Write-Ok($msg)   { Write-Host "[ OK ] $msg" -ForegroundColor Green }
-function Write-Warn($msg) { Write-Host "[WARN] $msg" -ForegroundColor Yellow }
-function Write-Err($msg)  { Write-Host "[FAIL] $msg" -ForegroundColor Red }
+function Write-LogLine {
+    param([string]$Level, [string]$Msg)
+    if (-not $script:ActiveLogFile) { return }
+    try {
+        $ts = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss")
+        $line = "[$ts] [$Level] $Msg`r`n"
+        [System.IO.File]::AppendAllText($script:ActiveLogFile, $line, $Utf8NoBom)
+    } catch {}
+}
+
+function Write-Info($msg) { Write-LogLine "INFO" $msg; Write-Host "[INFO] $msg" -ForegroundColor Cyan }
+function Write-Ok($msg)   { Write-LogLine " OK " $msg; Write-Host "[ OK ] $msg" -ForegroundColor Green }
+function Write-Warn($msg) { Write-LogLine "WARN" $msg; Write-Host "[WARN] $msg" -ForegroundColor Yellow }
+function Write-Err($msg)  { Write-LogLine "FAIL" $msg; Write-Host "[FAIL] $msg" -ForegroundColor Red }
+
+function Test-DirectoryWritable {
+    param([string]$Dir)
+    $probe = Join-Path $Dir (".zh_cn_write_test_" + [guid]::NewGuid().ToString("N").Substring(0, 8) + ".tmp")
+    try {
+        [System.IO.File]::WriteAllText($probe, "ok", $Utf8NoBom)
+        Remove-Item -Path $probe -Force -ErrorAction SilentlyContinue
+    } catch {
+        throw "当前没有目录写入权限：$Dir`n如果 Antigravity 安装在 Program Files 下，请右键「一键安装汉化.bat」或终端选择「以管理员身份运行」后再试。`n详情：$($_.Exception.Message)"
+    }
+}
+
+function Assert-SafeBootstrapTarget {
+    param([string]$ResDir)
+    $appAsar = Join-Path $ResDir "app.asar"
+    $origAsar = Join-Path $ResDir $ORIG_ASAR_NAME
+    $curMeta = Read-AsarMeta -AsarPath $appAsar
+    if (Test-AsarHasTopFile -FilesNode $curMeta.FilesNode -FileName $BOOTSTRAP_MARKER) {
+        return $true
+    }
+    if (Test-AsarHasTopFile -FilesNode $curMeta.FilesNode -FileName $CUSTOM_BOOTSTRAP_MARKER) {
+        throw "检测到当前客户端已安装第三方/自定义引导层（$CUSTOM_BOOTSTRAP_MARKER，例如动态壁纸定制版）。为防止覆盖您的原包与定制配置，已自动中止安装。"
+    }
+    $appSize = (Get-Item -Path $appAsar).Length
+    if ((Test-Path $origAsar) -and ($appSize -lt 524288)) {
+        throw "检测到目录中已存在 $ORIG_ASAR_NAME 且当前 app.asar 体积异常偏小（$appSize 字节），疑似第三方引导层。为保护官方原包备份，已自动中止。"
+    }
+    return $false
+}
+
+function Start-DetachedAction {
+    param(
+        [string]$ActionName,
+        [string]$ResDir,
+        [string]$AssetsDir
+    )
+    $scriptSelf = $PSCommandPath
+    if (-not $scriptSelf -or -not (Test-Path $scriptSelf)) {
+        throw "当前非文件执行模式，无法派生脱钩进程。请通过本地 install.ps1 或 get.ps1 调用 -Detached。"
+    }
+
+    $stageDir = Join-Path $env:TEMP ("gemini-zh-cn-stage-" + [guid]::NewGuid().ToString("N").Substring(0, 8))
+    New-Item -ItemType Directory -Path $stageDir -Force | Out-Null
+    Copy-Item -Path $scriptSelf -Destination (Join-Path $stageDir "install.ps1") -Force
+    if ($ActionName -eq "install") {
+        foreach ($f in @("full_i18n_data.json", "i18n_runner.js", "bootstrap_index.js")) {
+            Copy-Item -Path (Join-Path $AssetsDir $f) -Destination (Join-Path $stageDir $f) -Force
+        }
+    }
+
+    $logPath = if ($LogFile) { $LogFile } else { Join-Path $env:TEMP "gemini-zh-cn-install.log" }
+    $logParent = Split-Path $logPath -Parent
+    if ($logParent -and -not (Test-Path $logParent)) {
+        New-Item -ItemType Directory -Path $logParent -Force | Out-Null
+    }
+    [System.IO.File]::WriteAllText($logPath, "", $Utf8NoBom)
+
+    $delay = [Math]::Max(1, $DelaySeconds)
+    $esc = { param([string]$s) $s.Replace("'", "''") }
+    $cmdParts = @(
+        "& '$(& $esc (Join-Path $stageDir 'install.ps1'))'",
+        "-Action '$(& $esc $ActionName)'",
+        "-ResourcesDir '$(& $esc $ResDir)'",
+        "-Force",
+        "-DetachedWorker",
+        "-DelaySeconds $delay",
+        "-LogFile '$(& $esc $logPath)'",
+        "-CleanupDir '$(& $esc $stageDir)'"
+    )
+    if ($NoRestart) { $cmdParts += "-NoRestart" }
+    $cmdText = $cmdParts -join " "
+    $encoded = [Convert]::ToBase64String([System.Text.Encoding]::Unicode.GetBytes($cmdText))
+
+    $proc = Start-Process -FilePath "powershell.exe" -WindowStyle Hidden -PassThru -ArgumentList @(
+        "-NoProfile",
+        "-ExecutionPolicy", "Bypass",
+        "-EncodedCommand", $encoded
+    )
+    if (-not $proc -or -not $proc.Id) {
+        Remove-Item -Path $stageDir -Recurse -Force -ErrorAction SilentlyContinue
+        throw "派生后台脱钩安装进程失败。"
+    }
+
+    Write-Ok "======================================================="
+    Write-Ok "已派发独立后台任务（PID=$($proc.Id)），将在 $delay 秒后自动执行："
+    Write-Ok "  关闭 Antigravity -> 写入持久化汉化并校验 -> 自动重启"
+    Write-Info "执行日志：$logPath"
+    Write-Ok "======================================================="
+}
 
 function Find-AntigravityResources {
     param([string]$HintDir)
@@ -355,12 +461,15 @@ function Show-Status {
     $ver = if ($pkg -and $pkg.version) { $pkg.version } else { "未知" }
 
     $isBoot = Test-AsarHasTopFile -FilesNode $meta.FilesNode -FileName $BOOTSTRAP_MARKER
+    $isCustom = Test-AsarHasTopFile -FilesNode $meta.FilesNode -FileName $CUSTOM_BOOTSTRAP_MARKER
     if ($isBoot) {
         Write-Ok "汉化状态：已持久化安装（双层 ASAR 引导，适配版本 v$ver）"
         Write-Info "官方原包 (_app.asar)：$(if (Test-Path $origAsar) { '正常' } else { '缺失！请立即执行卸载或重新安装' })"
         Write-Info "官方备份 ($BACKUP_NAME)：$(if (Test-Path $bakAsar) { '正常' } else { '缺失' })"
         Write-Info "词库文件 (i18n_data.json)：$(if (Test-Path $dataFile) { '正常 (' + (Get-Item $dataFile).Length + ' B)' } else { '缺失' })"
         Write-Info "注入引擎 (i18n_runner.js)：$(if (Test-Path $runnerFile) { '正常 (' + (Get-Item $runnerFile).Length + ' B)' } else { '缺失' })"
+    } elseif ($isCustom) {
+        Write-Warn "汉化状态：检测到第三方/自定义引导层（$CUSTOM_BOOTSTRAP_MARKER，v$ver），本工具不会覆盖该引导层。"
     } else {
         Write-Warn "汉化状态：当前为纯净官方原版（v$ver）—— 尚未安装，或客户端自动更新后已覆盖 app.asar。"
         Write-Info "提示：运行 install（或双击「一键安装汉化.bat」）即可 1 秒持久生效。"
@@ -369,6 +478,10 @@ function Show-Status {
 
 function Invoke-Install {
     param([string]$ResDir)
+
+    # 0. Pre-flight write permission & custom-bootstrap safety check BEFORE closing Antigravity
+    Test-DirectoryWritable -Dir $ResDir
+    $isAlreadyBootstrap = Assert-SafeBootstrapTarget -ResDir $ResDir
 
     $assets = Resolve-SourceAssets -BaseUrl $RepoBaseUrl
     try {
@@ -386,8 +499,13 @@ function Invoke-Install {
         }
         Test-JsSyntaxIfNodeAvailable -Files @($srcRunner, $srcBootstrap)
 
+        if ($Detached -and -not $DetachedWorker) {
+            Start-DetachedAction -ActionName "install" -ResDir $ResDir -AssetsDir $assets.Dir
+            return
+        }
+
         # 2. Ensure Antigravity processes are fully exited (prevents file lock & tray fake-restart)
-        $wasRunning = Stop-AntigravitySafely -ResDir $ResDir -SkipPrompt:$Force
+        $wasRunning = Stop-AntigravitySafely -ResDir $ResDir -SkipPrompt:($Force -or $DetachedWorker)
 
         $appAsar = Join-Path $ResDir "app.asar"
         $origAsar = Join-Path $ResDir $ORIG_ASAR_NAME
@@ -395,8 +513,7 @@ function Invoke-Install {
         $dstData = Join-Path $ResDir "i18n_data.json"
         $dstRunner = Join-Path $ResDir "i18n_runner.js"
 
-        $curMeta = Read-AsarMeta -AsarPath $appAsar
-        $isAlreadyBootstrap = Test-AsarHasTopFile -FilesNode $curMeta.FilesNode -FileName $BOOTSTRAP_MARKER
+        $isAlreadyBootstrap = Assert-SafeBootstrapTarget -ResDir $ResDir
 
         if (-not $isAlreadyBootstrap) {
             # Fresh install OR post-auto-update official app.asar
@@ -490,13 +607,25 @@ function Invoke-Install {
 function Invoke-Uninstall {
     param([string]$ResDir)
 
+    Test-DirectoryWritable -Dir $ResDir
+
     $appAsar = Join-Path $ResDir "app.asar"
     $origAsar = Join-Path $ResDir $ORIG_ASAR_NAME
     $bakAsar = Join-Path $ResDir $BACKUP_NAME
     $dstData = Join-Path $ResDir "i18n_data.json"
     $dstRunner = Join-Path $ResDir "i18n_runner.js"
 
-    $wasRunning = Stop-AntigravitySafely -ResDir $ResDir -SkipPrompt:$Force
+    $preMeta = Read-AsarMeta -AsarPath $appAsar
+    if (Test-AsarHasTopFile -FilesNode $preMeta.FilesNode -FileName $CUSTOM_BOOTSTRAP_MARKER) {
+        throw "检测到第三方/自定义引导层（$CUSTOM_BOOTSTRAP_MARKER），本卸载器不会改动该引导层。"
+    }
+
+    if ($Detached -and -not $DetachedWorker) {
+        Start-DetachedAction -ActionName "uninstall" -ResDir $ResDir -AssetsDir ""
+        return
+    }
+
+    $wasRunning = Stop-AntigravitySafely -ResDir $ResDir -SkipPrompt:($Force -or $DetachedWorker)
 
     $curMeta = Read-AsarMeta -AsarPath $appAsar
     $isBoot = Test-AsarHasTopFile -FilesNode $curMeta.FilesNode -FileName $BOOTSTRAP_MARKER
@@ -532,6 +661,11 @@ function Invoke-Uninstall {
 }
 
 try {
+    if ($DetachedWorker) {
+        $delay = [Math]::Max(1, $DelaySeconds)
+        Write-Info "脱钩后台任务已启动，等待 $delay 秒后执行 $Action..."
+        Start-Sleep -Seconds $delay
+    }
     $targetRes = Find-AntigravityResources -HintDir $ResourcesDir
     switch ($Action) {
         "status"    { Show-Status -ResDir $targetRes }
@@ -541,4 +675,14 @@ try {
 } catch {
     Write-Err $_.Exception.Message
     exit 1
+} finally {
+    if ($DetachedWorker -and $CleanupDir) {
+        $tempRoot = [System.IO.Path]::GetFullPath($env:TEMP).TrimEnd('\')
+        try {
+            $fullClean = [System.IO.Path]::GetFullPath($CleanupDir).TrimEnd('\')
+            if ($fullClean.StartsWith($tempRoot, [System.StringComparison]::OrdinalIgnoreCase) -and (Split-Path $fullClean -Leaf) -like "gemini-zh-cn-*") {
+                Remove-Item -Path $fullClean -Recurse -Force -ErrorAction SilentlyContinue
+            }
+        } catch {}
+    }
 }

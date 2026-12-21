@@ -147,8 +147,11 @@ if (Menu && typeof Menu.buildFromTemplate === "function") {
       const clone = Object.assign({}, item);
       if (typeof clone.label === "string") {
         const clean = clone.label.trim();
+        const noAmp = clean.replace(/&/g, "").trim();
         if (exactMap[clean]) {
           clone.label = exactMap[clean];
+        } else if (noAmp && exactMap[noAmp]) {
+          clone.label = exactMap[noAmp];
         }
       }
       if (Array.isArray(clone.submenu)) {

@@ -497,7 +497,6 @@
     "Strong": "高对比度",
     "Read, write, format, and manage Google Sheets. Use when the user shares a sheets.google.com or ...": "读取、编辑、格式化和管理 Google 表格。当涉及 sheets 链接时使用...",
     "Read, create, and edit Google Slides presentations. Use when creating presentations, when the user ...": "阅读、创建和编辑 Google 幻灯片演示文稿。在处理演示文稿时使用...",
-    "Use this skill when preparing for the Chinese Postgraduate Entrance Examination (考研), including analyzing pa...": "备考中国硕士研究生统一招生考试 (考研) 时使用，支持真题分析、报录比与知识点总结...",
     "Diagnoses and resolves memory leaks in JavaScript/Node.js applications. Use ...": "诊断和解决 JavaScript / Node.js 应用程序中的内存泄漏问题...",
     "Automatically migrate legacy workflows to modern skills across global and workspace configurations. Sc...": "在全局和工作区配置中将旧版 workflow 自动迁移至新版技能规范...",
     "Search tool for modern web development best practices. MANDATORY: E...": "现代 Web 前端开发最佳实践指南与规范搜索工具...",
@@ -985,8 +984,6 @@
     "Loading listings…": "正在加载列表…",
     "Nothing else to install yet.": "暂无其他可安装项目。",
     "Nothing available matches that search.": "没有匹配该搜索的可用项目。",
-    "Reapply after Antigravity updates": "Antigravity 更新后自动重新应用",
-    "Antigravity replaces its own program files when it updates, which removes BetterGravity. Leave this on and it is put back automatically once the update finishes.": "Antigravity 在更新时会替换自身程序文件，从而移除 BetterGravity。保持开启此项，更新完成后将自动恢复。",
     "Where your files are kept": "文件存放路径",
     "What you have": "已安装项目",
     "Problems": "问题诊断",
@@ -1022,13 +1019,10 @@
     "No (tell the agent what to do instead)": "拒绝（告知智能体接下来该怎么做）",
     "(tell the agent what to do instead)": "（告知智能体接下来该怎么做）",
     "tell the agent what to do instead": "告知智能体接下来该怎么做",
-    "Ultra-fast, host-aligned Catppuccin theme for Antigravity 2.0 / BetterGravity 3.0 with Mocha & Latte support.": "极致轻快且与宿主对齐的 Catppuccin 主题，专为 Antigravity 2.0 / BetterGravity 3.0 打造，支持 Mocha 与 Latte 双色调。",
     "Catppuccin Turbo": "Catppuccin Turbo（猫咖微光）",
     "A quiet accent line, softer selection, and slimmer scrollbars.": "沉静柔和的强调线条、更轻盈的选区高亮与纤细极简的滚动条。",
     "Midnight": "Midnight（午夜幽蓝）",
-    "BetterGravity Contributors": "BetterGravity 贡献者团队",
     "Antigravity Automation": "Antigravity 自动化团队",
-    "Sakura Cyber Starry": "星夜樱华",
     "Mark as Unread": "标为未读",
     "Mark as Read": "标为已读",
     "Copy Link": "复制链接",
@@ -1085,70 +1079,6 @@
     "Usage and Quota": "用量与配额",
     "Usage limits": "用量限制",
     "Usage Limits": "用量限制",
-    "Installing Useful Skills For Yourself": "自主安装实用技能集",
-    "installing useful skills for yourself": "自主安装实用技能集",
-    "C Drive Full Cleanup": "系统盘深度空间清理",
-    "c drive full cleanup": "系统盘深度空间清理",
-    "Casual Greeting": "日常问候与交流",
-    "casual greeting": "日常问候与交流",
-    "Anime Wallpaper for Antigravity": "二次元动漫壁纸配置",
-    "anime wallpaper for antigravity": "二次元动漫壁纸配置",
-    "PowerShell Command Execution Diagnosis": "PowerShell 命令执行诊断",
-    "powershell command execution diagnosis": "终端执行速度诊断",
-    "Localization Impact On Automation Speed": "汉化自动化速度影响分析",
-    "localization impact on automation speed": "汉化自动化速度影响分析",
-    "Chinese Greeting And Conversation": "中文日常问候交流",
-    "chinese greeting and conversation": "中文日常问候交流",
-    "Chinese Translation Memory Check": "中文翻译记忆核验",
-    "chinese translation memory check": "中文翻译记忆核验",
-    "Checking Software Memory Usage": "软件内存占用检测",
-    "checking software memory usage": "软件内存占用检测",
-    "Thinking Process:": "深度推理与思考加速",
-    "thinking process:": "深度推理与思考加速",
-    "Cross-Platform Auto-Search Skill": "跨平台智能聚合搜索",
-    "cross-platform auto-search skill": "跨平台智能聚合搜索",
-    "Dynamic Skill Loading And Optimization": "动态技能加载性能优化",
-    "dynamic skill loading and optimization": "动态技能加载性能优化",
-    "Particle Jumping Heart Webpage": "粒子跳动爱心网页制作",
-    "particle jumping heart webpage": "粒子跳动爱心网页制作",
-    "Adding Custom Skills To View": "自定义视图技能配置",
-    "adding custom skills to view": "自定义视图技能配置",
-    "Enhancing HTML Editing Skills": "网页代码编辑技能强化",
-    "enhancing html editing skills": "网页代码编辑技能强化",
-    "Connecting to Personal GPT": "个人专属GPT接入配置",
-    "connecting to personal gpt": "个人专属GPT接入配置",
-    "Localization Memory Translation Status": "汉化记忆状态核验",
-    "localization memory translation status": "汉化记忆状态核验",
-    "PC and Phone File Transfer Software": "手机电脑无线互传方案",
-    "pc and phone file transfer software": "手机电脑无线互传方案",
-    "AI PC Control Features": "电脑控制功能拓展",
-    "ai pc control features": "电脑控制功能拓展",
-    "Improving Analytical And Extraction Skills": "分析与提取技能拓展",
-    "improving analytical and extraction skills": "分析与提取技能拓展",
-    "Claude Opus Availability": "Claude模型可用性咨询",
-    "claude opus availability": "Claude模型可用性咨询",
-    "Memory Retention After Reinstall": "重装系统记忆持久化",
-    "memory retention after reinstall": "重装系统记忆持久化",
-    "Browser Extension Recommendations": "浏览器实用插件推荐",
-    "browser extension recommendations": "浏览器实用插件推荐",
-    "Choosing Between GPT And Claude": "模型选型对比咨询",
-    "choosing between gpt and claude": "模型选型对比咨询",
-    "Web Copywriting And Slogan Design": "网页文案视觉设计",
-    "web copywriting and slogan design": "网页文案视觉设计",
-    "Custom Skill Auto-Routing Configuration": "自定义技能自动分发与路由配置",
-    "custom skill auto-routing configuration": "自定义技能自动分发与路由配置",
-    "Disable Baidu Netdisk Startup": "禁用百度网盘开机自启",
-    "disable baidu netdisk startup": "禁用百度网盘开机自启",
-    "Cache Hit Rate Query": "缓存命中率查询分析",
-    "cache hit rate query": "缓存命中率查询分析",
-    "Mobile Game Diamond Modification": "手机小游戏数据逆向",
-    "mobile game diamond modification": "手机小游戏数据逆向",
-    "Check For Software Updates": "电脑已装软件更新检测",
-    "check for software updates": "电脑已装软件更新检测",
-    "Install And Configure DeepSeek": "DeepSeek本地部署配置",
-    "install and configure deepseek": "DeepSeek本地部署配置",
-    "Translate Chat Titles to Chinese": "历史与未来对话标题全量汉化",
-    "translate chat titles to chinese": "历史与未来对话标题全量汉化",
     "Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems. Create original algorithmic art rather than copying existing artists' work to avoid copyright violations.": "使用 p5.js 基于伪随机数种子与交互式参数探索算法艺术。当用户需要使用代码创作生成艺术、流场（Flow Fields）或粒子系统时调用。",
     "Creating algorithmic art using p5.js with seeded r...": "使用 p5.js 基于伪随机数种子与交互式参数探索算法艺术。当用户需要使用代码创作生成艺术、流场（F...",
     "Creating algorithmic art using p5.js with seeded randomness...": "使用 p5.js 基于伪随机数种子与交互式参数探索算法艺术。当用户需要使用代码创作生成艺术、流场（Flow Fields...",
@@ -1432,7 +1362,6 @@
     "全局智能技能自动编排与意图路由器。对用户任意指令进行毫秒级语义切片，跨本地 95+ 技能库自动匹配最高置信度组合（如视觉+WebGL+文案+滚动），构建多智能体协同流水线并静默执行，彻底消除手动指定技能与斜杠命令成本。": "全局智能技能自动编排与意图路由器。对用户任意指令进行毫秒级语义切片，跨本地 95+ 技能库自动匹配最高置信度组合（如视觉+WebGL+文案+滚动），构建多智能体协同流水线并静默执行，彻底消除手动指定技能与斜杠命令成本。",
     "全局智能技能自动编排与意图路由器。对用户任意指令进行毫秒级语义切片，跨本地 95+ 技能库自动匹配最...": "全局智能技能自动编排与意图路由器。对用户任意指令进行毫秒级语义切片，跨本地 95+ 技能库自动匹配最...",
     "全局智能技能自动编排与意图路由器。对用户任意指令进行毫秒级语义切片，跨本地 95+ 技能库自动匹配最高置信度组合（如视觉...": "全局智能技能自动编排与意图路由器。对用户任意指令进行毫秒级语义切片，跨本地 95+ 技能库自动匹配最高置信度组合（如视觉...",
-    "Ultra-fast, host-aligned Catppuccin theme for Antigravity 2.0 / BetterGravity 3.0 with Mocha & Latte support": "极致轻快且与宿主对齐的 Catppuccin 主题，专为 Antigravity 2.0 / BetterGravity 3.0 打造，支持 Mocha 与 Latte 双色调。",
     "A quiet accent line, softer selection, and slimmer scrollbars": "沉静柔和的强调线条、更轻盈的选区高亮与纤细极简的滚动条。",
     "RedPanda-Craft": "RedPanda-Craft",
     "Built-in Browser": "内置浏览器",
@@ -1553,7 +1482,6 @@
     "select plan": "选择 plan",
     "Execution Strategy": "执行策略",
     "Review Policy": "审查策略",
-    "Anime Theme": "二次元动漫皮肤",
     "Switch Skin": "切换皮肤",
     "Toggle Skin": "切换皮肤",
     "Skin Manager": "皮肤管理",
@@ -1623,13 +1551,6 @@
     "Pin Conversation": "置顶会话",
     "Unpin Conversation": "取消置顶",
     "Rename conversation": "重命名会话",
-    "Antigravity Knowledge Base Update Task": "知识库更新任务",
-    "AI Computer Control Capability": "AI 电脑控制能力核验",
-    "Memory Usage Troubleshooting Guide": "内存占用排查指引",
-    "TEST_MSG_ISOLATION_B": "消息隔离测试 B",
-    "TEST_MSG_ISOLATION_A": "消息隔离测试 A",
-    "Sharing Memory With DeepSeek": "与 DeepSeek 共享终生记忆",
-    "Greeting And Introduction": "问候与功能介绍",
     "Agent said": "智能体回复",
     "You said": "您说",
     "Agent working": "智能体运行中",
@@ -2245,24 +2166,24 @@
       "replacement": "$1 已终止"
     },
     {
-      "pattern": "^Available AI Credits:\\\\s*(\\\\d+)$",
-      "replacement": "可用 AI 积分: "
+      "pattern": "^Available AI Credits:\\s*(\\d+)$",
+      "replacement": "可用 AI 积分: $1"
     },
     {
-      "pattern": "^You have used some of your weekly limit, it will fully refresh in (.+)\\\\.$",
-      "replacement": "您已消耗部分本周额度，将在  后完全刷新重置。"
+      "pattern": "^You have used some of your weekly limit, it will fully refresh in (.+)\\.$",
+      "replacement": "您已消耗部分本周额度，将在 $1 后完全刷新重置。"
     },
     {
-      "pattern": "^You have used some of your (\\\\d+)-hour limit, it will fully refresh in (.+)\\\\.$",
-      "replacement": "您已消耗部分  小时滑动窗口额度，将在  后完全刷新重置。"
+      "pattern": "^You have used some of your (\\d+)-hour limit, it will fully refresh in (.+)\\.$",
+      "replacement": "您已消耗部分 $1 小时滑动窗口额度，将在 $2 后完全刷新重置。"
     },
     {
       "pattern": "^(\\d+)\\s+of\\s+(\\d+)$",
-      "replacement": "第  页 / 共  页"
+      "replacement": "第 $1 页 / 共 $2 页"
     },
     {
       "pattern": "Sonnet\\s+([\\d\\.]+)\\s+is now available on paid Pro and Ultra plans\\.\\s*Third-party model access will no longer be available on your current plan starting on (.+)\\.",
-      "replacement": "Sonnet  现已向 Pro 与 Ultra 付费方案开放。自  起，您当前的套餐将不再支持访问第三方模型。"
+      "replacement": "Sonnet $1 现已向 Pro 与 Ultra 付费方案开放。自 $2 起，您当前的套餐将不再支持访问第三方模型。"
     },
     {
       "pattern": "^Background Tasks\\s+(\\d+)$",
@@ -2334,83 +2255,83 @@
     },
     {
       "pattern": "^Run\\s+(.+)$",
-      "replacement": "运行 "
+      "replacement": "运行 $1"
     },
     {
       "pattern": "^Running\\s+(.+)$",
-      "replacement": "正在运行 "
+      "replacement": "正在运行 $1"
     },
     {
       "pattern": "^Test\\s+(.+)$",
-      "replacement": "测试 "
+      "replacement": "测试 $1"
     },
     {
       "pattern": "^Testing\\s+(.+)$",
-      "replacement": "正在测试 "
+      "replacement": "正在测试 $1"
     },
     {
       "pattern": "^Search\\s+(.+)$",
-      "replacement": "搜索 "
+      "replacement": "搜索 $1"
     },
     {
       "pattern": "^Searching\\s+(.+)$",
-      "replacement": "正在搜索 "
+      "replacement": "正在搜索 $1"
     },
     {
       "pattern": "^Inspect\\s+(.+)$",
-      "replacement": "检查 "
+      "replacement": "检查 $1"
     },
     {
       "pattern": "^Inspecting\\s+(.+)$",
-      "replacement": "正在检查 "
+      "replacement": "正在检查 $1"
     },
     {
       "pattern": "^Check\\s+(.+)$",
-      "replacement": "检查 "
+      "replacement": "检查 $1"
     },
     {
       "pattern": "^Checking\\s+(.+)$",
-      "replacement": "正在检查 "
+      "replacement": "正在检查 $1"
     },
     {
       "pattern": "^View\\s+(.+)$",
-      "replacement": "查看 "
+      "replacement": "查看 $1"
     },
     {
       "pattern": "^Viewing\\s+(.+)$",
-      "replacement": "正在查看 "
+      "replacement": "正在查看 $1"
     },
     {
       "pattern": "^Update\\s+(.+)$",
-      "replacement": "更新 "
+      "replacement": "更新 $1"
     },
     {
       "pattern": "^Updating\\s+(.+)$",
-      "replacement": "正在更新 "
+      "replacement": "正在更新 $1"
     },
     {
       "pattern": "^Scan\\s+(.+)$",
-      "replacement": "扫描 "
+      "replacement": "扫描 $1"
     },
     {
       "pattern": "^Scanning\\s+(.+)$",
-      "replacement": "正在扫描 "
+      "replacement": "正在扫描 $1"
     },
     {
       "pattern": "^Verify\\s+(.+)$",
-      "replacement": "验证 "
+      "replacement": "验证 $1"
     },
     {
       "pattern": "^Verifying\\s+(.+)$",
-      "replacement": "正在验证 "
+      "replacement": "正在验证 $1"
     },
     {
       "pattern": "^Write\\s+(.+)$",
-      "replacement": "编写 "
+      "replacement": "编写 $1"
     },
     {
       "pattern": "^Writing\\s+(.+)$",
-      "replacement": "正在编写 "
+      "replacement": "正在编写 $1"
     },
     {
       "pattern": "^There was an error determining the code changes that this undo action will make:\\s*(.*)$",
@@ -2426,74 +2347,55 @@
     },
     {
       "pattern": "^(\\d+)\\s+installed,\\s*(\\d+)\\s+on\\.$",
-      "replacement": "已安装  项，已启用  项。"
+      "replacement": "已安装 $1 项，已启用 $2 项。"
     },
     {
       "pattern": "^(\\d+)\\s+installed,\\s*(\\d+)\\s+running\\.$",
-      "replacement": "已安装  项，正在运行  项。"
+      "replacement": "已安装 $1 项，正在运行 $2 项。"
     },
     {
       "pattern": "^(.*)\\nThis is outside Antigravity, so your themes and plugins survive updates and reinstalls\\.$",
-      "replacement": "\\n位于 Antigravity 外部目录，因此您的主题和插件在软件更新和重新安装后均能保留。"
+      "replacement": "$1\n位于 Antigravity 外部目录，因此您的主题和插件在软件更新和重新安装后均能保留。"
     },
     {
       "pattern": "^Show (.*) in Explorer$",
-      "replacement": "在文件资源管理器中显示 "
+      "replacement": "在文件资源管理器中显示 $1"
     },
     {
       "pattern": "^Delete (.*)$",
-      "replacement": "删除 "
+      "replacement": "删除 $1"
     },
     {
       "pattern": "^Enable (.*)$",
-      "replacement": "启用 "
+      "replacement": "启用 $1"
     },
     {
       "pattern": "^Update to (.*)$",
-      "replacement": "更新至 "
+      "replacement": "更新至 $1"
     },
     {
       "pattern": "^Installed: (.*)$",
-      "replacement": "已安装版本: "
+      "replacement": "已安装版本: $1"
     },
     {
       "pattern": "^Version (.*) on Antigravity (.*)\\.$",
-      "replacement": "版本  (运行于 Antigravity )"
+      "replacement": "版本 $1 (运行于 Antigravity $2)"
     },
     {
       "pattern": "^Added (\\d+) themes?\\.$",
-      "replacement": "已添加  个主题。"
+      "replacement": "已添加 $1 个主题。"
     },
     {
       "pattern": "Modified in (\\d+) (projects|项目列表)",
-      "replacement": "已在 \\1 个项目中修改"
+      "replacement": "已在 $1 个项目中修改"
     },
     {
       "pattern": "Type\\s+/\\s+and select\\s+([a-zA-Z0-9_-]+)\\s+to have the agent generate a plan\\.?",
-      "replacement": "输入 / 并选择 \\1 让智能体生成计划。"
+      "replacement": "输入 / 并选择 $1 让智能体生成计划。"
     }
   ],
   "exemptions": [
     "it will fully refresh in",
     "limit, it will"
-  ],
-  "prefix": {
-    "Modified in ": "修改于 ",
-    "Type / and select ": "输入 / 并选择 ",
-    "The voice used in Voice mode": "语音模式使用的音色",
-    "Input device for voice mode": "用于语音模式的输入设备",
-    "How loud Antigravity's voice": "Antigravity 的语音播放音量",
-    "Updated ": "更新于 ",
-    "Created ": "创建于 "
-  },
-  "regex": [
-    {
-      "pattern": "Modified in (\\d+) (projects|项目列表)",
-      "replacement": "已在 \\1 个项目中修改"
-    },
-    {
-      "pattern": "Type\\s+/\\s+and select\\s+([a-zA-Z0-9_-]+)\\s+to have the agent generate a plan\\.?",
-      "replacement": "输入 / 并选择 \\1 让智能体生成计划。"
-    }
   ]
 }

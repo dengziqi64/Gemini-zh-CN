@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Gemini-zh-CN 跨平台持久化汉化安装器（Windows / macOS / Linux，零第三方依赖）
+Gemini-zh-CN 跨平台持久化汉化安装器（Windows / macOS / Linux，兼容 Python 3.9+，零第三方依赖）
 
 用法：
-  python3 install.py install     # 安装或客户端更新后一键恢复汉化
-  python3 install.py status      # 查看当前汉化状态
-  python3 install.py uninstall   # 一键还原纯净官方原版
+  python3 install.py install              # 安装或客户端更新后一键恢复汉化
+  python3 install.py install --detached   # 脱钩延迟后台安装（供 Antigravity 内置 AI 自动执行并重启）
+  python3 install.py status               # 查看当前汉化状态
+  python3 install.py uninstall            # 一键还原纯净官方原版
   python3 install.py install --dir "/path/to/Antigravity/resources"
 """
+
+from __future__ import annotations
 
 import argparse
 import datetime
@@ -20,14 +23,31 @@ import struct
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.request
 from pathlib import Path
 
 BOOTSTRAP_MARKER = ".zh_cn_bootstrap.json"
+CUSTOM_BOOTSTRAP_MARKER = ".custom_bootstrap.json"
 BACKUP_NAME = "app.asar.official.bak"
 ORIG_ASAR_NAME = "_app.asar"
 DEFAULT_REPO_RAW = "https://raw.githubusercontent.com/dengziqi64/Gemini-zh-CN/main"
 REQUIRED_ASSETS = ("full_i18n_data.json", "i18n_runner.js", "bootstrap_index.js")
+
+_ACTIVE_LOG_FILE: Path | None = None
+
+
+def log_msg(level: str, msg: str):
+    line = f"[{level}] {msg}"
+    if _ACTIVE_LOG_FILE is not None:
+        try:
+            ts = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            with _ACTIVE_LOG_FILE.open("a", encoding="utf-8") as lf:
+                lf.write(f"[{ts}] {line}\n")
+        except Exception:
+            pass
+    stream = sys.stderr if level == "FAIL" else sys.stdout
+    print(line, file=stream, flush=True)
 
 
 def read_asar_meta(asar_path: Path):
@@ -91,6 +111,39 @@ def write_bootstrap_asar(out_path: Path, file_bytes_map: dict):
     os.replace(tmp_path, out_path)
 
 
+def check_dir_writable(res_dir: Path):
+    probe = res_dir / f".zh_cn_write_test_{os.getpid()}.tmp"
+    try:
+        probe.write_text("ok", encoding="utf-8")
+        probe.unlink(missing_ok=True)
+    except Exception as exc:
+        raise RuntimeError(
+            f"当前没有目录写入权限：{res_dir}\n"
+            f"若安装在系统目录（如 Program Files / /Applications / /opt），请以管理员/sudo 权限运行。\n"
+            f"详情：{exc}"
+        ) from exc
+
+
+def assert_safe_bootstrap_target(res_dir: Path) -> bool:
+    app_asar = res_dir / "app.asar"
+    orig_asar = res_dir / ORIG_ASAR_NAME
+    cur_hdr, _ = read_asar_meta(app_asar)
+    files = cur_hdr.get("files", {})
+    if BOOTSTRAP_MARKER in files:
+        return True
+    if CUSTOM_BOOTSTRAP_MARKER in files:
+        raise RuntimeError(
+            f"检测到第三方/自定义引导层（{CUSTOM_BOOTSTRAP_MARKER}，例如动态壁纸定制版）。"
+            f"为防止覆盖您的原包与定制配置，已自动中止。"
+        )
+    if orig_asar.is_file() and app_asar.stat().st_size < 524288:
+        raise RuntimeError(
+            f"检测到已存在 {ORIG_ASAR_NAME} 且当前 app.asar 体积异常偏小（{app_asar.stat().st_size} 字节），"
+            f"疑似第三方引导层。为保护官方原包备份，已自动中止。"
+        )
+    return False
+
+
 def find_resources_dir(hint: str | None) -> Path:
     if hint:
         p = Path(hint).expanduser().resolve()
@@ -137,7 +190,7 @@ def resolve_assets(repo_base: str):
         return script_dir, False
 
     tmp_dir = Path(tempfile.mkdtemp(prefix="gemini-zh-cn-"))
-    print("[INFO] 本地未找到完整词库文件，正在从 GitHub 下载...")
+    log_msg("INFO", "本地未找到完整词库文件，正在从 GitHub 下载...")
     try:
         for name in REQUIRED_ASSETS:
             url = f"{repo_base.rstrip('/')}/{name}"
@@ -162,7 +215,174 @@ def check_js_syntax(files: list[Path]):
         res = subprocess.run([node, "--check", str(f)], capture_output=True, text=True)
         if res.returncode != 0:
             raise RuntimeError(f"JS 语法校验失败（{f.name}）：{res.stderr}")
-    print("[ OK ] 已通过 Node.js 静态语法门禁校验（node --check）")
+    log_msg(" OK ", "已通过 Node.js 静态语法门禁校验（node --check）")
+
+
+def _get_target_antigravity_pids_win(res_dir: Path) -> list[int]:
+    app_root = str(res_dir.parent.resolve()).rstrip("\\/").lower()
+    ps_cmd = (
+        "Get-Process -Name Antigravity -ErrorAction SilentlyContinue | ForEach-Object { "
+        "try { if ($_.Path) { Write-Output ($_.Id.ToString() + '|' + $_.Path) } } catch {} }"
+    )
+    try:
+        r = subprocess.run(
+            ["powershell.exe", "-NoProfile", "-Command", ps_cmd],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=8,
+        )
+    except Exception:
+        return []
+    pids: list[int] = []
+    for line in (r.stdout or "").splitlines():
+        if "|" not in line:
+            continue
+        pid_s, exe_p = line.split("|", 1)
+        try:
+            exe_parent = str(Path(exe_p.strip()).parent.resolve()).rstrip("\\/").lower()
+            if exe_parent == app_root:
+                pids.append(int(pid_s.strip()))
+        except Exception:
+            continue
+    return pids
+
+
+def stop_antigravity(res_dir: Path, force: bool) -> bool:
+    sys_name = platform.system()
+    if sys_name == "Windows":
+        pids = _get_target_antigravity_pids_win(res_dir)
+        if not pids:
+            return False
+        if not force:
+            raise RuntimeError(
+                f"检测到目标目录下的 Antigravity.exe 正在运行（共 {len(pids)} 个进程，会占用 app.asar）。"
+                "请彻底退出客户端（含托盘图标）后重试，或追加 --force / --detached 参数自动关闭并重启。"
+            )
+        log_msg("INFO", f"正在结束目标目录下的 Antigravity 进程（共 {len(pids)} 个）...")
+        for pid in pids:
+            subprocess.run(["taskkill", "/PID", str(pid), "/F"], capture_output=True)
+        for _ in range(20):
+            if not _get_target_antigravity_pids_win(res_dir):
+                break
+            time.sleep(0.25)
+        time.sleep(0.4)
+        log_msg(" OK ", "已彻底结束 Antigravity 残留进程")
+        return True
+
+    if sys_name == "Darwin":
+        app_bundle = res_dir.parent.parent
+        match_str = str(app_bundle / "Contents" / "MacOS") if app_bundle.name.endswith(".app") else "Antigravity.app/Contents/MacOS"
+        check = subprocess.run(["pgrep", "-f", match_str], capture_output=True)
+        if check.returncode != 0:
+            return False
+        if not force:
+            log_msg("WARN", "检测到 Antigravity 正在运行，写入完成后请按 Cmd+Q 彻底退出并重新打开。")
+            return True
+        log_msg("INFO", "正在关闭正在运行的 Antigravity...")
+        subprocess.run(["osascript", "-e", 'tell application "Antigravity" to quit'], capture_output=True)
+        time.sleep(1.0)
+        if subprocess.run(["pgrep", "-f", match_str], capture_output=True).returncode == 0:
+            subprocess.run(["pkill", "-f", match_str], capture_output=True)
+            time.sleep(0.8)
+        log_msg(" OK ", "已关闭 Antigravity 进程")
+        return True
+
+    # Linux
+    check = subprocess.run(["pgrep", "-f", str(res_dir.parent)], capture_output=True)
+    if check.returncode != 0:
+        return False
+    if force:
+        subprocess.run(["pkill", "-f", str(res_dir.parent)], capture_output=True)
+        time.sleep(0.8)
+    else:
+        log_msg("WARN", "检测到 Antigravity 正在运行，写入完成后请彻底退出并重新启动。")
+    return True
+
+
+def start_antigravity(res_dir: Path):
+    sys_name = platform.system()
+    if sys_name == "Windows":
+        exe = res_dir.parent / "Antigravity.exe"
+        if exe.is_file():
+            log_msg("INFO", "正在重新启动 Antigravity...")
+            subprocess.Popen([str(exe)], cwd=str(res_dir.parent), close_fds=True)
+            log_msg(" OK ", "已拉起 Antigravity，汉化将持久生效！")
+        else:
+            log_msg("WARN", f"未找到 {exe}，请手动启动 Antigravity。")
+    elif sys_name == "Darwin":
+        app_bundle = res_dir.parent.parent
+        target = str(app_bundle) if app_bundle.name.endswith(".app") else "Antigravity"
+        log_msg("INFO", f"正在重新启动 {target}...")
+        subprocess.Popen(["open", "-a", target], start_new_session=True, close_fds=True)
+        log_msg(" OK ", "已拉起 Antigravity，汉化将持久生效！")
+    else:
+        for cand in (res_dir.parent / "antigravity", res_dir.parent / "Antigravity"):
+            if cand.is_file() and os.access(cand, os.X_OK):
+                log_msg("INFO", f"正在重新启动 {cand}...")
+                subprocess.Popen([str(cand)], cwd=str(res_dir.parent), start_new_session=True, close_fds=True)
+                log_msg(" OK ", "已拉起 Antigravity，汉化将持久生效！")
+                return
+        log_msg("INFO", "请手动重新启动 Antigravity 客户端。")
+
+
+def spawn_detached_action(
+    action: str,
+    res_dir: Path,
+    assets_dir: Path | None,
+    delay: int,
+    no_restart: bool,
+    log_file: str | None,
+):
+    stage_dir = Path(tempfile.mkdtemp(prefix="gemini-zh-cn-stage-"))
+    shutil.copy2(Path(__file__).resolve(), stage_dir / "install.py")
+    if action == "install" and assets_dir is not None:
+        for name in REQUIRED_ASSETS:
+            shutil.copy2(assets_dir / name, stage_dir / name)
+
+    log_path = Path(log_file) if log_file else (Path(tempfile.gettempdir()) / "gemini-zh-cn-install.log")
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    log_path.write_text("", encoding="utf-8")
+
+    cmd = [
+        sys.executable,
+        str(stage_dir / "install.py"),
+        action,
+        "--dir",
+        str(res_dir),
+        "--force",
+        "--detached-worker",
+        "--delay",
+        str(max(1, delay)),
+        "--log-file",
+        str(log_path),
+        "--cleanup-dir",
+        str(stage_dir),
+    ]
+    if no_restart:
+        cmd.append("--no-restart")
+
+    popen_kwargs: dict = {
+        "stdin": subprocess.DEVNULL,
+        "stdout": subprocess.DEVNULL,
+        "stderr": subprocess.DEVNULL,
+        "close_fds": True,
+    }
+    if platform.system() == "Windows":
+        popen_kwargs["creationflags"] = (
+            getattr(subprocess, "DETACHED_PROCESS", 0x00000008)
+            | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0x00000200)
+        )
+    else:
+        popen_kwargs["start_new_session"] = True
+
+    proc = subprocess.Popen(cmd, **popen_kwargs)
+    log_msg(" OK ", "=======================================================")
+    log_msg(" OK ", f"已派发独立后台任务（PID={proc.pid}），将在 {max(1, delay)} 秒后自动执行：")
+    log_msg(" OK ", "  关闭 Antigravity -> 写入持久化汉化并校验 -> 自动重启")
+    log_msg("INFO", f"执行日志：{log_path}")
+    log_msg(" OK ", "=======================================================")
 
 
 def cmd_status(res_dir: Path):
@@ -172,21 +392,28 @@ def cmd_status(res_dir: Path):
     hdr, _ = read_asar_meta(app_asar)
     pkg = json.loads(read_asar_top_file(app_asar, "package.json") or "{}")
     ver = pkg.get("version", "未知")
-    is_boot = BOOTSTRAP_MARKER in hdr.get("files", {})
+    files = hdr.get("files", {})
+    is_boot = BOOTSTRAP_MARKER in files
+    is_custom = CUSTOM_BOOTSTRAP_MARKER in files
 
-    print(f"[INFO] 客户端目录：{res_dir}")
+    log_msg("INFO", f"客户端目录：{res_dir}")
     if is_boot:
-        print(f"[ OK ] 汉化状态：已持久化安装（双层 ASAR 引导，适配版本 v{ver}）")
-        print(f"[INFO] 官方原包 (_app.asar)：{'正常' if orig_asar.is_file() else '缺失'}")
-        print(f"[INFO] 官方备份 ({BACKUP_NAME})：{'正常' if bak_asar.is_file() else '缺失'}")
-        print(f"[INFO] 词库 (i18n_data.json)：{'正常' if (res_dir / 'i18n_data.json').is_file() else '缺失'}")
-        print(f"[INFO] 引擎 (i18n_runner.js)：{'正常' if (res_dir / 'i18n_runner.js').is_file() else '缺失'}")
+        log_msg(" OK ", f"汉化状态：已持久化安装（双层 ASAR 引导，适配版本 v{ver}）")
+        log_msg("INFO", f"官方原包 (_app.asar)：{'正常' if orig_asar.is_file() else '缺失'}")
+        log_msg("INFO", f"官方备份 ({BACKUP_NAME})：{'正常' if bak_asar.is_file() else '缺失'}")
+        log_msg("INFO", f"词库 (i18n_data.json)：{'正常' if (res_dir / 'i18n_data.json').is_file() else '缺失'}")
+        log_msg("INFO", f"引擎 (i18n_runner.js)：{'正常' if (res_dir / 'i18n_runner.js').is_file() else '缺失'}")
+    elif is_custom:
+        log_msg("WARN", f"汉化状态：检测到第三方/自定义引导层（{CUSTOM_BOOTSTRAP_MARKER}，v{ver}），本工具不会覆盖该引导层。")
     else:
-        print(f"[WARN] 汉化状态：当前为纯净官方原版（v{ver}）—— 未安装或已被自动更新覆盖。")
+        log_msg("WARN", f"汉化状态：当前为纯净官方原版（v{ver}）—— 未安装或已被自动更新覆盖。")
 
 
-def cmd_install(res_dir: Path, repo_base: str):
-    assets_dir, is_temp = resolve_assets(repo_base)
+def cmd_install(res_dir: Path, args: argparse.Namespace):
+    check_dir_writable(res_dir)
+    is_boot = assert_safe_bootstrap_target(res_dir)
+
+    assets_dir, is_temp = resolve_assets(args.repo_base)
     try:
         src_data = assets_dir / "full_i18n_data.json"
         src_runner = assets_dir / "i18n_runner.js"
@@ -198,22 +425,27 @@ def cmd_install(res_dir: Path, repo_base: str):
             raise RuntimeError(f"词库文件异常：exact 词条数过少（{exact_count}）")
         check_js_syntax([src_runner, src_boot])
 
+        if args.detached and not args.detached_worker:
+            spawn_detached_action("install", res_dir, assets_dir, args.delay, args.no_restart, args.log_file)
+            return
+
+        stop_antigravity(res_dir, force=(args.force or args.detached_worker))
+
         app_asar = res_dir / "app.asar"
         orig_asar = res_dir / ORIG_ASAR_NAME
         bak_asar = res_dir / BACKUP_NAME
         dst_data = res_dir / "i18n_data.json"
         dst_runner = res_dir / "i18n_runner.js"
 
-        cur_hdr, _ = read_asar_meta(app_asar)
-        is_boot = BOOTSTRAP_MARKER in cur_hdr.get("files", {})
+        is_boot = assert_safe_bootstrap_target(res_dir)
 
         if not is_boot:
-            print("[INFO] 检测到官方原版 app.asar，正在备份原件并建立双层引导...")
+            log_msg("INFO", "检测到官方原版 app.asar，正在备份原件并建立双层引导...")
             shutil.copy2(app_asar, bak_asar)
             shutil.copy2(app_asar, orig_asar)
-            print(f"[ OK ] 已备份官方原包：{BACKUP_NAME}")
+            log_msg(" OK ", f"已备份官方原包：{BACKUP_NAME}")
         else:
-            print("[INFO] 检测到已安装双层引导，正在刷新词库与引导层...")
+            log_msg("INFO", "检测到已安装双层引导，正在刷新词库与引导层...")
             if not orig_asar.is_file():
                 if bak_asar.is_file():
                     shutil.copy2(bak_asar, orig_asar)
@@ -261,20 +493,39 @@ def cmd_install(res_dir: Path, repo_base: str):
         except Exception:
             if bak_asar.is_file():
                 shutil.copy2(bak_asar, app_asar)
-                print("[WARN] 写入失败，已自动回滚到官方原版 app.asar。")
+                log_msg("WARN", "写入失败，已自动回滚到官方原版 app.asar。")
             raise
 
-        print(f"[ OK ] Antigravity 持久化汉化安装成功！适配版本：v{app_ver} ｜ 精确词条：{exact_count} 条")
-        print("[INFO] 请彻底退出 Antigravity（含后台托盘 / Command+Q）后重新打开即可生效。")
+        post_pkg = json.loads(read_asar_top_file(app_asar, "package.json") or "{}")
+        if post_pkg.get("version") != app_ver:
+            raise RuntimeError("最终回读校验失败：版本号不匹配")
+
+        log_msg(" OK ", f"Antigravity 持久化汉化安装成功！适配版本：v{app_ver} ｜ 精确词条：{exact_count} 条")
+        if (args.force or args.detached_worker) and not args.no_restart:
+            start_antigravity(res_dir)
+        else:
+            log_msg("INFO", "请彻底退出 Antigravity（含后台托盘 / Command+Q）后重新打开即可生效。")
     finally:
         if is_temp:
             shutil.rmtree(assets_dir, ignore_errors=True)
 
 
-def cmd_uninstall(res_dir: Path):
+def cmd_uninstall(res_dir: Path, args: argparse.Namespace):
+    check_dir_writable(res_dir)
     app_asar = res_dir / "app.asar"
     orig_asar = res_dir / ORIG_ASAR_NAME
     bak_asar = res_dir / BACKUP_NAME
+    hdr, _ = read_asar_meta(app_asar)
+    files = hdr.get("files", {})
+    if CUSTOM_BOOTSTRAP_MARKER in files:
+        raise RuntimeError(f"检测到第三方/自定义引导层（{CUSTOM_BOOTSTRAP_MARKER}），本卸载器不会改动该引导层。")
+
+    if args.detached and not args.detached_worker:
+        spawn_detached_action("uninstall", res_dir, None, args.delay, args.no_restart, args.log_file)
+        return
+
+    stop_antigravity(res_dir, force=(args.force or args.detached_worker))
+
     hdr, _ = read_asar_meta(app_asar)
     is_boot = BOOTSTRAP_MARKER in hdr.get("files", {})
 
@@ -286,36 +537,65 @@ def cmd_uninstall(res_dir: Path):
         if BOOTSTRAP_MARKER in src_hdr.get("files", {}):
             raise RuntimeError("备份异常，中止还原。")
         shutil.copy2(src, app_asar)
-        print("[ OK ] 已还原官方原版 app.asar")
+        log_msg(" OK ", "已还原官方原版 app.asar")
     else:
-        print("[INFO] 当前已是官方原版，正在清理残留文件...")
+        log_msg("INFO", "当前已是官方原版，正在清理残留文件...")
 
     for f in (orig_asar, bak_asar, res_dir / "i18n_data.json", res_dir / "i18n_runner.js"):
         if f.is_file():
             f.unlink()
-            print(f"[INFO] 已移除：{f.name}")
+            log_msg("INFO", f"已移除：{f.name}")
 
-    print("[ OK ] 卸载还原完成！请彻底重启 Antigravity。")
+    log_msg(" OK ", "卸载还原完成！")
+    if (args.force or args.detached_worker) and not args.no_restart:
+        start_antigravity(res_dir)
+    else:
+        log_msg("INFO", "请彻底重启 Antigravity。")
 
 
 def main():
+    global _ACTIVE_LOG_FILE
     parser = argparse.ArgumentParser(description="Antigravity 持久化汉化工具 (Gemini-zh-CN)")
     parser.add_argument("action", nargs="?", default="install", choices=["install", "uninstall", "status"])
     parser.add_argument("--dir", dest="resources_dir", default=None, help="手动指定 Antigravity 安装目录或 resources 目录")
     parser.add_argument("--repo-base", default=DEFAULT_REPO_RAW, help="远程资源基础 URL")
+    parser.add_argument("--force", action="store_true", help="自动关闭运行中的 Antigravity 并安装后重启")
+    parser.add_argument("--detached", action="store_true", help="脱钩延迟后台执行（专为 Antigravity 内置 AI 自动安装设计）")
+    parser.add_argument("--delay", type=int, default=3, help="脱钩模式延迟执行秒数（默认 3 秒）")
+    parser.add_argument("--no-restart", action="store_true", help="完成后不自动重启 Antigravity")
+    parser.add_argument("--log-file", default=None, help="脱钩模式日志文件路径")
+    parser.add_argument("--detached-worker", action="store_true", help=argparse.SUPPRESS)
+    parser.add_argument("--cleanup-dir", default=None, help=argparse.SUPPRESS)
     args = parser.parse_args()
 
+    if args.detached_worker and args.log_file:
+        _ACTIVE_LOG_FILE = Path(args.log_file)
+
     try:
+        if args.detached_worker:
+            delay = max(1, args.delay)
+            log_msg("INFO", f"脱钩后台任务已启动，等待 {delay} 秒后执行 {args.action}...")
+            time.sleep(delay)
+
         res_dir = find_resources_dir(args.resources_dir)
         if args.action == "status":
             cmd_status(res_dir)
         elif args.action == "install":
-            cmd_install(res_dir, args.repo_base)
+            cmd_install(res_dir, args)
         elif args.action == "uninstall":
-            cmd_uninstall(res_dir)
+            cmd_uninstall(res_dir, args)
     except Exception as exc:
-        print(f"[FAIL] {exc}", file=sys.stderr)
+        log_msg("FAIL", str(exc))
         sys.exit(1)
+    finally:
+        if args.detached_worker and args.cleanup_dir:
+            try:
+                tmp_root = Path(tempfile.gettempdir()).resolve()
+                clean_p = Path(args.cleanup_dir).resolve()
+                if str(clean_p).startswith(str(tmp_root)) and clean_p.name.startswith("gemini-zh-cn-"):
+                    shutil.rmtree(clean_p, ignore_errors=True)
+            except Exception:
+                pass
 
 
 if __name__ == "__main__":
