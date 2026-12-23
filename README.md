@@ -90,8 +90,8 @@ python3 install.py uninstall
 - **真正持久化，重启 / F5 刷新不失效**：采用「官方原包 `_app.asar` + 极薄引导层 `app.asar`」双层引导机制，通过主进程 `app.on('web-contents-created')` 全生命周期挂载，不改动原包体积与 `app.asar.unpacked`，安全可靠。
 - **支持 Antigravity AI 自助脱钩安装（`-Detached` / `--detached`）**：前台完成目录、权限、词库与语法校验后，派生独立脱钩进程延迟 3 秒再关闭客户端、写入汉化并自动重启，不卡回车、不因提前杀进程而中断。
 - **亮色 / 暗色主题原生兼容**：纯翻译注入，不强行覆盖主题样式或标题栏按钮颜色。
-- **1,950+ 精确词条 + 88 条动态规则**：覆盖菜单栏（含 `&` 快捷键匹配）、常规/模型设置、额度与思考强度提示、MCP/插件面板、远程智能体与环境变量、语音录制、SSH 主机等（已适配至 Antigravity v2.42+）。
-- **防误伤 & 防卡死**：严格隔离代码块、终端、编辑器、聊天正文、命令行与路径；内置受控组件反向映射（`Map.prototype` 桥接），杜绝下拉菜单假死；`MutationObserver` 采用 `requestAnimationFrame` 批处理，无输入卡顿。
+- **2,631 条精确词条 + 123 条反向映射 + 284 条动态规则**：覆盖菜单栏（含 `&` 快捷键匹配）、常规/模型设置、额度与思考强度提示、MCP/插件面板、远程智能体与环境变量、语音录制、SSH 主机、Swarm 蜂群协作等（已适配至 Antigravity v2.43+）。
+- **防误伤 & 防卡死**：严格隔离代码块、终端、编辑器、聊天正文、命令行与路径；内置受控组件反向映射（`Map.prototype` 桥接），杜绝下拉菜单假死；`MutationObserver` 采用 `Set` 去重 + `requestAnimationFrame` 批处理、精简初始扫描并支持受保护的 `characterData` 原地文本刷新，热合并同步刷新动态正则规则，无输入卡顿。
 - **权限预检、自动备份与防误覆盖保护**：写前校验目录权限（不会白关软件），自动备份官方原包为 `app.asar.official.bak`，检测第三方/自定义引导层（`.custom_bootstrap.json`）自动中止防误覆，失败自动回滚，支持一键彻底还原。
 
 ---
@@ -139,6 +139,6 @@ Gemini-zh-CN/
 ├── install.py             # macOS / Linux / Windows 跨平台 Python 3.9+ 安装器（支持 --detached）
 ├── bootstrap_index.js     # 双层 ASAR 主进程引导脚本（全生命周期挂载 + 菜单汉化）
 ├── i18n_runner.js         # 渲染层高性能 DOM 实时汉化引擎（亮暗主题通用）
-├── full_i18n_data.json    # 全量简体中文词库（1,950+ 精确词条与 88 条动态规则）
+├── full_i18n_data.json    # 全量简体中文词库（2,631 条精确词条、123 条反向映射与 284 条动态规则）
 └── README.md
 ```

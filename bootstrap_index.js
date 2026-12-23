@@ -62,6 +62,7 @@ function getCachedRunner() {
 
 function isLocalAntigravityUrl(u) {
   if (!u || typeof u !== "string") return false;
+  if (/^https?:\/\/(?:127\.0\.0\.1|localhost):43196(?:[/?#]|$)/i.test(u)) return false;
   return (
     u.startsWith("http://127.0.0.1:") ||
     u.startsWith("https://127.0.0.1:") ||
@@ -118,6 +119,13 @@ async function ensureI18nInjected(wc, isInPage) {
         "    window.__ANTIGRAVITY_I18N_DATA_HASH__ = " + JSON.stringify(dCache.hash) + ";\n" +
         "    if (d && d.exact) window.__ANTIGRAVITY_EXACT__ = Object.assign(window.__ANTIGRAVITY_EXACT__ || {}, d.exact);\n" +
         "    if (d && d.reverse_map) window.__ANTIGRAVITY_REVERSE_MAP__ = Object.assign(window.__ANTIGRAVITY_REVERSE_MAP__ || {}, d.reverse_map);\n" +
+        "    if (d && Array.isArray(d.regex_rules)) {\n" +
+        "      var rr = [];\n" +
+        "      for (var i = 0; i < d.regex_rules.length; i++) {\n" +
+        "        try { rr.push({ re: new RegExp(d.regex_rules[i].pattern), rep: d.regex_rules[i].replacement }); } catch (e) {}\n" +
+        "      }\n" +
+        "      window.__ANTIGRAVITY_REGEX_RULES__ = rr;\n" +
+        "    }\n" +
         "    if (d && Array.isArray(d.exemptions)) window.__ANTIGRAVITY_EXEMPTIONS__ = d.exemptions;\n" +
         "    window.__ANTIGRAVITY_EXACT_LOWER__ = null;\n" +
         "    window.__ANTIGRAVITY_PREFIX_ENTRIES__ = null;\n" +

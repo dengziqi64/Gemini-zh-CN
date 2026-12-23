@@ -1,5 +1,7 @@
 (function () {
 
+    window.__ANTIGRAVITY_I18N_INIT_COUNT__ = (window.__ANTIGRAVITY_I18N_INIT_COUNT__ || 0) + 1;
+
     var data = window.__ANTIGRAVITY_I18N_DATA__ || {};
 
     var EXACT = data.exact || {};
@@ -680,9 +682,9 @@ function isExempt(text) {
 
 
 
-    // Multi-turn progressive scans for React initial async rendering
+    // Multi-turn progressive scans for React initial async rendering (lightweight; MutationObserver covers updates)
 
-    var scanDelays = [100, 250, 500, 1000, 1800, 3000, 5000];
+    var scanDelays = [150, 600, 2000];
 
     for (var k = 0; k < scanDelays.length; k++) {
 
@@ -693,13 +695,13 @@ function isExempt(text) {
 
 
     // 5. High-Performance MutationObserver (Batching via requestAnimationFrame, zero typing lag)
-    var pendingNodes = [];
+    var pendingNodes = new Set();
     var rafPending = false;
 
     function processPendingNodes() {
         rafPending = false;
-        var batch = pendingNodes;
-        pendingNodes = [];
+        var batch = Array.from(pendingNodes);
+        pendingNodes.clear();
         for (var i = 0; i < batch.length; i++) {
             var node = batch[i];
             if (!node) continue;
@@ -718,8 +720,12 @@ function isExempt(text) {
                 for (var j = 0; j < m.addedNodes.length; j++) {
                     var n = m.addedNodes[j];
                     if ((n.nodeType === 1 || n.nodeType === 3) && !isInsideExcluded(n)) {
-                        pendingNodes.push(n);
+                        pendingNodes.add(n);
                     }
+                }
+            } else if (m.type === 'characterData') {
+                if (m.target && m.target.nodeType === 3 && m.target.nodeValue && m.target.nodeValue.length <= 200 && !isInsideExcluded(m.target)) {
+                    pendingNodes.add(m.target);
                 }
             } else if (m.type === 'attributes') {
                 if (m.target && m.target.nodeType === 1 && !isInsideExcluded(m.target)) {
@@ -727,7 +733,7 @@ function isExempt(text) {
                 }
             }
         }
-        if (pendingNodes.length > 0 && !rafPending) {
+        if (pendingNodes.size > 0 && !rafPending) {
             rafPending = true;
             requestAnimationFrame(processPendingNodes);
         }
@@ -739,6 +745,7 @@ function isExempt(text) {
             observer.observe(root, {
                 childList: true,
                 subtree: true,
+                characterData: true,
                 attributeFilter: ['placeholder', 'title', 'aria-label']
             });
         } else {

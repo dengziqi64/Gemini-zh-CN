@@ -223,9 +223,9 @@
     "Preset": "预设方案",
     "Default Light": "默认浅色",
     "Default Dark": "默认深色",
-    "Background": "背景颜色",
-    "Foreground": "前景文字颜色",
-    "Accent": "高亮强调色",
+    "Background": "背景色",
+    "Foreground": "前景色",
+    "Accent": "强调色",
     "Models & Usage": "模型配额与用量",
     "Refresh quota and credits data": "刷新配额与积分数据",
     "Manage your model quota and credits.": "查看与管理您的模型调用额度及 AI 积分。",
@@ -246,7 +246,7 @@
     "Mcp Tools": "MCP 工具",
     "Copy path": "复制路径",
     "Global": "全局",
-    "Plugin: ": "插件: ",
+    "Plugin: ": "插件：",
     "Browser Settings": "浏览器设置",
     "Browser settings have moved": "浏览器设置已迁移",
     "Browser settings have moved to the Browser section of General settings.": "浏览器设置已整合至常规设置中的“浏览器”分类下。",
@@ -322,8 +322,8 @@
     "Add Folder": "添加文件夹",
     "Agent Settings": "智能体设置",
     "Local Permissions": "本地项目权限",
-    "Also includes": "在此项目中工作时，同时继承",
-    "when working in this project.": " 的规则。",
+    "Also includes": "还包含",
+    "when working in this project.": "在此项目中工作时。",
     "Learn more.": "了解更多。",
     "Learn more": "了解更多",
     "File Access Rules": "文件访问规则",
@@ -486,7 +486,6 @@
     "Interactive guide to design and create a scheduled background automation. Use this skill when the user wants t...": "设计和创建后台自动化定时任务的交互式指南。当用户需要定时自动化时使用...",
     "Uses Chrome DevTools via MCP for efficient debugging, troubleshooting and browser...": "通过 MCP 使用 Chrome DevTools 进行高效的调试、故障排查与浏览器自动化...",
     "Build and publish Chrome Extensions using Manifest V3 best practices. Use th...": "遵循 Manifest V3 最佳实践构建与发布 Chrome 浏览器扩展...",
-    "Use this skill when reviewing code diffs, pull requests, newly written features, or refactored code. Provides an ex...": "审查代码 Diff、PR、新特性或重构代码时使用。提供工业级代码审查清单...",
     "Guides debugging and optimizing Largest Contentful Paint (LCP) using Chrome De...": "使用 Chrome DevTools 调试并优化最大内容绘制 (LCP) 核心性能指标...",
     "See Activity": "查看明细",
     "Get More AI Credits": "获取更多 AI 积分",
@@ -709,20 +708,12 @@
     "Customization token budget exceeded. Large customizations are excluded from context.": "已超出自定义扩展 Token 预算。超大自定义扩展已被自动排除出上下文。",
     "Rules token budget exceeded. Large rules are demoted to path pointers.": "规则 Token 预算已超出。过大规则已降级为路径指针。",
     "Rules and customization token budgets exceeded. Large rules are demoted to path pointers and large customizations are excluded from context.": "规则与自定义扩展的 Token 预算均已超出。过大规则已降级为路径指针，超大自定义扩展已被自动排除出上下文。",
-    "Use this skill when designing, reviewing, or refactoring RESTful APIs, GraphQL schemas, or RPC...": "设计、审查或重构 RESTful API、GraphQL 模式或 RPC 服务时使用...",
-    "Use this skill when designing, reviewing, or refactoring RESTful APIs, GraphQL schemas, or RPC services. Enforces industry-standard URL structure, RFC 7807 problem details, idempotency, pagination, error schemas, and security headers.": "用于设计、审查或重构 RESTful API、GraphQL Schema 或 RPC 接口。强制执行工业级规范、RFC 7807 错误详情、幂等性、分页与安全头。",
-    "Use this skill when reading, exploring, profiling, or analyzing tabular datasets, spreadsheets, logs, or structured data files across CSV, Excel (.xlsx), Parquet, JSON, and SQLite. Performs statistical distribution, null check, outlier detection, and insight synthesis.": "用于读取、探索、性能分析和统计表格数据集、电子表格与日志，全面支持 CSV、Excel (.xlsx)、Parquet、JSON 和 SQLite。",
-    "Use this skill when developing, debugging, reverse engineering, packaging, or optimizing Electron desktop applications. Covers secure IPC architecture, contextBridge, main/renderer process decoupling, memory leak prevention, ASAR packaging, and crash guardrails.": "开发、调试、逆向、打包或优化 Electron 桌面应用时使用。涵盖安全 IPC 架构、contextBridge、主/渲染进程解耦、防内存泄漏、ASAR 打包与崩溃防护门禁。",
     "Skill for converting an installed Firebase Extension (or extension source) into a standalone Cloud Functions for Firebase codebase or publishable npm package, including V1 to V2 trigger upgrades, lifecycle hooks, and declarative security": "将已安装的 Firebase Extension 转换为独立 Cloud Functions 代码库或发布为 npm 模块的迁移工具包。",
-    "Use this skill when reading, parsing, summarizing, or analyzing files and documents across text, Markdown, PDF, Word (.docx), JSON, YAML, codebases, or configuration files. Provides standardized extraction, cross-referencing, and analytical synthesis.": "全面读取、解析、总结与交叉对比各类文件与文档，支持 Markdown、PDF、Word (.docx)、JSON、YAML 及源代码工程分析。",
-    "Use this skill when committing changes, managing git branches, resolving merge conflicts, formatting Conventional Commits, or preparing Pull Requests. Enforces clean git history, atomic commits, and safe VCS practices.": "规范的 Git 提交与分支管理工作流。强制遵循 Conventional Commits、原子提交、干净历史树与安全变基合入规范。",
     "Design, implement, and debug autonomous AI agents and multi-agent systems using the Google Antigravity (AGY) SDK. ACTIVATE this skill when the user wants to create, configure, or orchestrate Google Antigravity agents.": "使用 Google Antigravity (AGY) SDK 构建、编排与调试自主 AI 智能体与复杂多智能体协同系统。",
     "Provides expert guidance on Identity and Access Management (IAM) and authenticating and authorizing to Google Cloud services and APIs, covering human users, service identities, Application Default Credentials (ADC), and best practices for secure access.": "Google Cloud IAM 身份与访问管理权威指南。指导服务账号鉴权、应用默认凭据 (ADC) 与最低权限安全实践。",
     "Guides a developer's first steps on Google Cloud, covering account creation, billing setup, project management, and deploying a first resource. Use when a new developer wants to initialize their first Google Cloud project, configure billing, and verify deployment. Don't use for enterprise organization setup (use Google Cloud Setup guided flow for that instead). Don't use for complex multi-project architectures.": "Google Cloud 新手入门向导。涵盖项目创建、结算配置、首个云端资源部署与安全环境初始化。",
-    "Use this skill when diagnosing, troubleshooting, or fixing bugs, test failures, crashes, unexpected behaviors, or performance anomalies. Enforces a rigorous, scientific root-cause analysis workflow to prevent guesswork and superficial band-aids.": "科学系统的缺陷排查与根因分析工作流。杜绝盲猜与表面打补丁，通过分步复现、防御性隔离与断点验证解决深层 Bug。",
     "Uses Chrome DevTools MCP and documentation to troubleshoot connection and target issues. Trigger this skill when list_pages, new_page, or navigate_page fail, or when the server initialization fails.": "Chrome DevTools 连接与调试目标异常排查规范。处理 DevToolsActivePort 失联、页面目标丢失与服务初始化故障。",
     "Discover UI plugin panels relevant to the current task and surface a one-click pill in chat to open (toggle) them in the side pane. Use when a running UI plugin's panel would help with what the user is doing, or right after the user enables a new UI plugin pane and a shortcut to open it is handy.": "自动发现并推荐与当前任务强相关的 UI 插件面板，在聊天侧边栏提供一键快速激活与展开控制入口。",
-    "Use this skill when writing, generating, or refactoring unit tests, integration tests, or mocks across JavaScript/TypeScript (Vitest/Jest), Python (pytest), Go, or Java. Enforces AAA pattern, boundary case coverage, isolation, and anti-flakiness.": "高质量单元测试与集成测试编写规范。强制执行 AAA 结构、边界场景覆盖、Mock 隔离与防脆弱性测试策略。",
     "Safely modifies Xcode projects (.pbxproj) to add Swift Packages and link files. Use this skill whenever an iOS project needs dependencies installed (e.g. Firebase, Alamofire).": "安全修改 Xcode 工程文件 (.pbxproj) 以引入 Swift Packages 并链接依赖文件，保障 iOS 工程结构完整。",
     "Full machine": "全机模式",
     "Custom": "自定义",
@@ -1019,8 +1010,6 @@
     "No (tell the agent what to do instead)": "拒绝（告知智能体接下来该怎么做）",
     "(tell the agent what to do instead)": "（告知智能体接下来该怎么做）",
     "tell the agent what to do instead": "告知智能体接下来该怎么做",
-    "Catppuccin Turbo": "Catppuccin Turbo（猫咖微光）",
-    "A quiet accent line, softer selection, and slimmer scrollbars.": "沉静柔和的强调线条、更轻盈的选区高亮与纤细极简的滚动条。",
     "Midnight": "Midnight（午夜幽蓝）",
     "Antigravity Automation": "Antigravity 自动化团队",
     "Mark as Unread": "标为未读",
@@ -1085,26 +1074,15 @@
     "Build an animation from scratch, making the decisions in the order that determines whether it feels right — should it animate at all, what purpose, which tool, which properties, which curve and duration, how it interrupts, how it exits. Writes the implementation. Use when asked to animate something, add motion, make a component feel alive, or build a transition. For critiquing existing motion use review-animations; for auditing a whole codebase use improve-animations.": "从零构建高质感动画交互，按最佳手感决策工具选型、属性、动效曲线与持续时间，精准实现中断与退出过渡动效。",
     "Build an animation from scratch, making the decisi...": "从零构建高质感动画交互，按最佳手感决策工具选型、属性、动效曲线与持续时间，精准实现中断与退出过渡动效...",
     "Build an animation from scratch, making the decisions in the...": "从零构建高质感动画交互，按最佳手感决策工具选型、属性、动效曲线与持续时间，精准实现中断与退出过渡动效。...",
-    "Use this skill when designing, reviewing, or refac...": "用于设计、审查或重构 RESTful API、GraphQL Schema 或 RPC 接口。强制执...",
-    "Use this skill when designing, reviewing, or refactoring RES...": "用于设计、审查或重构 RESTful API、GraphQL Schema 或 RPC 接口。强制执行工业级规范、RFC...",
     "Apple's approach to interface design and fluid, physical motion, translated for the web. Use when building or reviewing gesture-driven UI, spring animations, drag/swipe/sheet interactions, momentum and interruptible transitions, translucent materials and depth, typography (optical sizing, tracking, leading), reduced-motion, or the design foundations (feedback, spatial consistency, restraint) behind Apple-style interfaces.": "将苹果极致流畅的物理交互与拟物/空间动效设计语言转化为 Web 实现。涵盖弹簧物理动画、手势驱动、毛玻璃透明质感与光学字号排版。",
     "Apple's approach to interface design and fluid, ph...": "将苹果极致流畅的物理交互与拟物/空间动效设计语言转化为 Web 实现。涵盖弹簧物理动画、手势驱动、毛...",
     "Apple's approach to interface design and fluid, physical mot...": "将苹果极致流畅的物理交互与拟物/空间动效设计语言转化为 Web 实现。涵盖弹簧物理动画、手势驱动、毛玻璃透明质感与光学字...",
     "Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, or other static piece. Create original visual designs, never copying existing artists' work to avoid copyright violations.": "基于设计哲学在 Canvas、PNG 和 PDF 中创作高美感视觉艺术与海报。原创静态视觉设计，避免模板化与平庸设计。",
     "Create beautiful visual art in .png and .pdf docum...": "基于设计哲学在 Canvas、PNG 和 PDF 中创作高美感视觉艺术与海报。原创静态视觉设计，避免...",
     "Create beautiful visual art in .png and .pdf documents using...": "基于设计哲学在 Canvas、PNG 和 PDF 中创作高美感视觉艺术与海报。原创静态视觉设计，避免模板化与平庸设计。...",
-    "Use this skill when reviewing code diffs, pull requests, newly written features, or refactored code. Integrates local ultra-fast Rust static analysis (Ruff) with engineering-grade review checklist covering security, concurrency, correctness, performance, maintainability, and testing.": "代码变更、PR、新增特性与重构代码审查规范。结合本地 Rust 极速 Ruff 静态分析与工业级审计清单，覆盖并发、安全、性能与正确性。",
-    "Use this skill when reviewing code diffs, pull req...": "代码变更、PR、新增特性与重构代码审查规范。结合本地 Rust 极速 Ruff 静态分析与工业级审计...",
-    "Use this skill when reviewing code diffs, pull requests, new...": "代码变更、PR、新增特性与重构代码审查规范。结合本地 Rust 极速 Ruff 静态分析与工业级审计清单，覆盖并发、安全...",
-    "Automated multi-platform intelligent search, aggre...": "自动化跨平台智能检索与综合分析，覆盖技术社区（GitHub、V2EX、Stack Overflow）...",
-    "Use this skill when reading, exploring, profiling,...": "用于读取、探索、性能分析和统计表格数据集、电子表格与日志，全面支持 CSV、Excel (.xlsx...",
-    "Use this skill when reading, exploring, profiling, or analyz...": "用于读取、探索、性能分析和统计表格数据集、电子表格与日志，全面支持 CSV、Excel (.xlsx)、Parquet、...",
     "Design mobile app screens with Sleek, edit Sleek projects, and implement their designs in React Native or HTML.": "使用 Sleek 设计高保真移动端应用界面，编辑 Sleek 项目，并在 React Native 或 HTML 中完整实现设计。",
     "Design mobile app screens with Sleek, edit Sleek p...": "使用 Sleek 设计高保真移动端应用界面，编辑 Sleek 项目，并在 React Native ...",
     "Design mobile app screens with Sleek, edit Sleek projects, a...": "使用 Sleek 设计高保真移动端应用界面，编辑 Sleek 项目，并在 React Native 或 HTML 中完整...",
-    "tasteskill v2, the anti-slop frontend skill. Art direction for websites, distilled from a study of 247 curated gallery sites (One Page Love, Awwwards Sites of the Day). Deals researched directions (idea, composition, type, palette, photographs, section blueprints) from a library, enforces a strict no-slop house style with a real-browser inspector, and runs a look-and-fix loop on screenshots. Use this whenever you build, design, redesign, restyle, polish or review a landing page, marketing site, portfolio, product page, one-pager, hero or any public-facing web page, in any stack (HTML/CSS, React, Next.js, Vue, Svelte, Astro, Tailwind) — also when the user says a page looks generic, templated, \"AI-made\", sloppy, or asks to make it look designed, premium, award-level or less like every other site. Also for app screens: dashboards, admin and analytics views, settings, inboxes and other screens people work in, with their own run and rules.": "反模板化高审美前端艺术指导规范。提炼自 247 个国际顶尖设计画廊，执行严苛的无粗制滥造美学规范，全链路打磨落地页与作品集。",
-    "tasteskill v2, the anti-slop frontend skill. Art d...": "反模板化高审美前端艺术指导规范。提炼自 247 个国际顶尖设计画廊，执行严苛的无粗制滥造美学规范，全...",
-    "tasteskill v2, the anti-slop frontend skill. Art direction f...": "反模板化高审美前端艺术指导规范。提炼自 247 个国际顶尖设计画廊，执行严苛的无粗制滥造美学规范，全链路打磨落地页与作品...",
     "Guide users through a structured workflow for co-authoring documentation. Use when user wants to write documentation, proposals, technical specs, decision docs, or similar structured content. This workflow helps users efficiently transfer context, refine content through iteration, and verify the doc works for readers. Trigger when user mentions writing docs, creating proposals, drafting specs, or similar documentation tasks.": "引导用户通过结构化协作工作流撰写技术文档、需求提议、架构设计（RFC）或决策备忘录，保障内容高效迭代与易读性。",
     "Guide users through a structured workflow for co-a...": "引导用户通过结构化协作工作流撰写技术文档、需求提议、架构设计（RFC）或决策备忘录，保障内容高效迭代...",
     "Guide users through a structured workflow for co-authoring d...": "引导用户通过结构化协作工作流撰写技术文档、需求提议、架构设计（RFC）或决策备忘录，保障内容高效迭代与易读性。...",
@@ -1114,13 +1092,6 @@
     "Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.": "构建并精炼项目的领域驱动模型（Domain Model）。用于推演代码库专业术语、维护 GLOSSARY 词汇表或记录 ADR 架构决策。",
     "Build and sharpen a project's domain model. Use wh...": "构建并精炼项目的领域驱动模型（Domain Model）。用于推演代码库专业术语、维护 GLOSSA...",
     "Build and sharpen a project's domain model. Use when discuss...": "构建并精炼项目的领域驱动模型（Domain Model）。用于推演代码库专业术语、维护 GLOSSARY 词汇表或记录 ...",
-    "Use this skill when developing, debugging, reverse...": "开发、调试、逆向、打包或优化 Electron 桌面应用时使用。涵盖安全 IPC 架构、contex...",
-    "Use this skill when developing, debugging, reverse engineeri...": "开发、调试、逆向、打包或优化 Electron 桌面应用时使用。涵盖安全 IPC 架构、contextBridge、主/...",
-    "Use this skill when rapid execution, direct code delivery, quick problem-solving, or concise reasoning is requested. Enforces conclusion-first delivery, zero conversational fluff, focused hypothesis narrowing, and minimal surgical changes to eliminate overthinking.": "极速执行与高能效交付规范。结论首行直达，剔除铺垫废话，严格收敛假设，采取外科手术式最小变更消除过度思考。",
-    "Use this skill when rapid execution, direct code d...": "极速执行与高能效交付规范。结论首行直达，剔除铺垫废话，严格收敛假设，采取外科手术式最小变更消除过度思...",
-    "Use this skill when rapid execution, direct code delivery, q...": "极速执行与高能效交付规范。结论首行直达，剔除铺垫废话，严格收敛假设，采取外科手术式最小变更消除过度思考。...",
-    "Use this skill when reading, parsing, summarizing,...": "全面读取、解析、总结与交叉对比各类文件与文档，支持 Markdown、PDF、Word (.docx...",
-    "Use this skill when reading, parsing, summarizing, or analyz...": "全面读取、解析、总结与交叉对比各类文件与文档，支持 Markdown、PDF、Word (.docx)、JSON、YAM...",
     "Search a codebase or UI for places that don't animate but should, and reject everything that shouldn't. Read-only; it proposes motion with exact values, it does not implement it. Use when the user asks \"what could be animated here?\" or wants to \"make this feel more alive\". For fixing existing animations, use improve-animations or review-animations instead.": "深度扫描代码库与界面，精准挖掘值得添加动效与交互微反馈的位置，给出毫秒级精确过渡参数与缓动曲线建议。",
     "Search a codebase or UI for places that don't anim...": "深度扫描代码库与界面，精准挖掘值得添加动效与交互微反馈的位置，给出毫秒级精确过渡参数与缓动曲线建议。...",
     "Search a codebase or UI for places that don't animate but sh...": "深度扫描代码库与界面，精准挖掘值得添加动效与交互微反馈的位置，给出毫秒级精确过渡参数与缓动曲线建议。...",
@@ -1130,8 +1101,6 @@
     "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.": "高辨识度与强意图的现代前端视觉设计指引。提供高级审美方向、排版韵律与色彩矩阵，彻底杜绝模板化默认风格。",
     "Guidance for distinctive, intentional visual desig...": "高辨识度与强意图的现代前端视觉设计指引。提供高级审美方向、排版韵律与色彩矩阵，彻底杜绝模板化默认风格...",
     "Guidance for distinctive, intentional visual design when bui...": "高辨识度与强意图的现代前端视觉设计指引。提供高级审美方向、排版韵律与色彩矩阵，彻底杜绝模板化默认风格。...",
-    "Use this skill when committing changes, managing g...": "规范的 Git 提交与分支管理工作流。强制遵循 Conventional Commits、原子提交、...",
-    "Use this skill when committing changes, managing git branche...": "规范的 Git 提交与分支管理工作流。强制遵循 Conventional Commits、原子提交、干净历史树与安全变基...",
     "A relentless interview to sharpen a plan or design.": "高强度多轮苏格拉底式对话复盘与质询，用于快速打磨、挑战与完善方案架构设计，彻底消灭隐藏漏洞与盲目假设。",
     "A relentless interview to sharpen a plan or design...": "结合外部权威技术文档与 API 规范的深度质询与复盘，在真实技术边界内推演验证系统架构的可行性。...",
     "A relentless interview to sharpen a plan or design....": "高强度多轮苏格拉底式对话复盘与质询，用于快速打磨、挑战与完善方案架构设计，彻底消灭隐藏漏洞与盲目假设。...",
@@ -1170,17 +1139,12 @@
     "Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy.": "自主创建、测试、评估与优化 Agent Skill 的全流程规范。包含标准化 frontmatter、关键词触发调优与方差基准评测。",
     "Create new skills, modify and improve existing ski...": "自主创建、测试、评估与优化 Agent Skill 的全流程规范。包含标准化 frontmatter...",
     "Create new skills, modify and improve existing skills, and m...": "自主创建、测试、评估与优化 Agent Skill 的全流程规范。包含标准化 frontmatter、关键词触发调优与方...",
-    "Use this skill when the user wants to discover, search, match, or recommend skills for a specific task or workflow, inspect installed skills in Antigravity, or explore official and community skill catalogs.": "智能识别当前任务场景，在本地技能库中自动检索、匹配与推荐最佳适配技能，无需用户手动指定。",
-    "Use this skill when the user wants to discover, se...": "智能识别当前任务场景，在本地技能库中自动检索、匹配与推荐最佳适配技能，无需用户手动指定。...",
-    "Use this skill when the user wants to discover, search, matc...": "智能识别当前任务场景，在本地技能库中自动检索、匹配与推荐最佳适配技能，无需用户手动指定。...",
     "Automated documentation, codebase, and API converter to high-quality Agent Skills (SKILL.md). Scrapes, parses, and condenses web docs, GitHub repositories, or technical PDFs into modular, production-ready agent skills with YAML frontmatter, trigger keywords, and executable examples.": "将第三方官方文档、技术博客或开源代码库一键爬取并转换为标准 Agent 技能（SKILL.md）的自动化流水线。",
     "Automated documentation, codebase, and API convert...": "将第三方官方文档、技术博客或开源代码库一键爬取并转换为标准 Agent 技能（SKILL.md）的自...",
     "Automated documentation, codebase, and API converter to high...": "将第三方官方文档、技术博客或开源代码库一键爬取并转换为标准 Agent 技能（SKILL.md）的自动化流水线。...",
     "An agentic software development methodology and disciplined engineering workflow. Enforces Socratic brainstorming, structured implementation planning, strict Red/Green/Refactor Test-Driven Development (TDD), and multi-phase defensive verification before modifying code.": "严谨的智能体软件工程方法论。执行苏格拉底式方案推演、TDD 红绿重构开发与多阶段防御性验证。",
     "An agentic software development methodology and di...": "严谨的智能体软件工程方法论。执行苏格拉底式方案推演、TDD 红绿重构开发与多阶段防御性验证。...",
     "An agentic software development methodology and disciplined...": "严谨的智能体软件工程方法论。执行苏格拉底式方案推演、TDD 红绿重构开发与多阶段防御性验证。...",
-    "Use this skill when diagnosing, troubleshooting, o...": "科学系统的缺陷排查与根因分析工作流。杜绝盲猜与表面打补丁，通过分步复现、防御性隔离与断点验证解决深层...",
-    "Use this skill when diagnosing, troubleshooting, or fixing b...": "科学系统的缺陷排查与根因分析工作流。杜绝盲猜与表面打补丁，通过分步复现、防御性隔离与断点验证解决深层 Bug。...",
     "Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fly.": "全能视觉主题与设计风格工厂。为各类页面、文档与幻灯片生成具有统一设计语言的高质感配色、排版与视觉体系。",
     "Toolkit for styling artifacts with a theme. These...": "全能视觉主题与设计风格工厂。为各类页面、文档与幻灯片生成具有统一设计语言的高质感配色、排版与视觉体系...",
     "Toolkit for styling artifacts with a theme. These artifacts...": "全能视觉主题与设计风格工厂。为各类页面、文档与幻灯片生成具有统一设计语言的高质感配色、排版与视觉体系。...",
@@ -1205,8 +1169,6 @@
     "Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and write agent-ready briefs.": "基于状态机对工单 Issue 与外部 PR 进行标准化会诊分流、严重级评定、自动打标与缺陷归档分配。",
     "Move issues and external PRs through a state machi...": "基于状态机对工单 Issue 与外部 PR 进行标准化会诊分流、严重级评定、自动打标与缺陷归档分配。...",
     "Move issues and external PRs through a state machine of tria...": "基于状态机对工单 Issue 与外部 PR 进行标准化会诊分流、严重级评定、自动打标与缺陷归档分配。...",
-    "Use this skill when writing, generating, or refact...": "高质量单元测试与集成测试编写规范。强制执行 AAA 结构、边界场景覆盖、Mock 隔离与防脆弱性测试...",
-    "Use this skill when writing, generating, or refactoring unit...": "高质量单元测试与集成测试编写规范。强制执行 AAA 结构、边界场景覆盖、Mock 隔离与防脆弱性测试策略。...",
     "Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use for complex artifacts requiring state management, routing, or shadcn/ui components - not for simple single-file HTML/JSX artifacts.": "构建复杂交互式多组件 HTML Artifacts 的专业工具包。集成 React、Tailwind CSS 与 shadcn/ui 组件库。",
     "Suite of tools for creating elaborate, multi-compo...": "构建复杂交互式多组件 HTML Artifacts 的专业工具包。集成 React、Tailwind...",
     "Suite of tools for creating elaborate, multi-component claud...": "构建复杂交互式多组件 HTML Artifacts 的专业工具包。集成 React、Tailwind CSS 与 sha...",
@@ -1356,11 +1318,6 @@
     "Rule": "规则",
     "Rules & Instructions": "规则与系统指引",
     "Active Rules": "已启用规则",
-    "skill-orchestrator": "智能技能自动编排器 (skill-orchestrator)",
-    "全局智能技能自动编排与意图路由器。对用户任意指令进行毫秒级语义切片，跨本地 95+ 技能库自动匹配最高置信度组合（如视觉+WebGL+文案+滚动），构建多智能体协同流水线并静默执行，彻底消除手动指定技能与斜杠命令成本。": "全局智能技能自动编排与意图路由器。对用户任意指令进行毫秒级语义切片，跨本地 95+ 技能库自动匹配最高置信度组合（如视觉+WebGL+文案+滚动），构建多智能体协同流水线并静默执行，彻底消除手动指定技能与斜杠命令成本。",
-    "全局智能技能自动编排与意图路由器。对用户任意指令进行毫秒级语义切片，跨本地 95+ 技能库自动匹配最...": "全局智能技能自动编排与意图路由器。对用户任意指令进行毫秒级语义切片，跨本地 95+ 技能库自动匹配最...",
-    "全局智能技能自动编排与意图路由器。对用户任意指令进行毫秒级语义切片，跨本地 95+ 技能库自动匹配最高置信度组合（如视觉...": "全局智能技能自动编排与意图路由器。对用户任意指令进行毫秒级语义切片，跨本地 95+ 技能库自动匹配最高置信度组合（如视觉...",
-    "A quiet accent line, softer selection, and slimmer scrollbars": "沉静柔和的强调线条、更轻盈的选区高亮与纤细极简的滚动条。",
     "RedPanda-Craft": "RedPanda-Craft",
     "Built-in Browser": "内置浏览器",
     "Configure link opening and built-in browser preferences.": "配置链接打开方式与内置浏览器偏好设置。",
@@ -1383,8 +1340,6 @@
     "Android Compose Preview": "Android Compose 界面预览",
     "Android Device Hub": "Android 设备控制中心",
     "File not found": "文件未找到",
-    "tasteskill v2, the anti-slop frontend skill. Art direction for websites, distilled from a study of 247 curated gallery sites (One Page Love, Awwwards Sites of the Day). Deals researched directions...": "反模板化高审美前端艺术指导规范。提炼自 247 个国际顶尖设计画廊，执行严苛的无粗制滥造美学规范，全链路打磨落地页与作品集。",
-    "tasteskill v2, the anti-slop frontend skill. Art direction for websites, distilled from a study of 247 curated gallery sites (One Page Love, Awwwards Sites of the Day). Deals researched directions and actionable decisions.": "反模板化高审美前端艺术指导规范。提炼自 247 个国际顶尖设计画廊，执行严苛的无粗制滥造美学规范，全链路打磨落地页与作品集。",
     "Guide users through a structured workflow for co-authoring documentation. Use when user wants to write documentation, proposals, technical specs, decision docs, or similar structured content....": "引导用户通过结构化协作工作流撰写技术文档、需求提议、架构设计（RFC）或决策备忘录，保障内容高效迭代与易读性。",
     "Guide users through a structured workflow for co-authoring documentation. Use when user wants to write documentation, proposals, technical specs, decision docs, or similar structured content. Triggers include: RFC, ADR, design doc, architecture proposal, PRD, spec, or technical writeup.": "引导用户通过结构化协作工作流撰写技术文档、需求提议、架构设计（RFC）或决策备忘录，保障内容高效迭代与易读性。",
     "Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files) or Word templates (.dotx files). Triggers include: any mention of 'Word doc', 'word...": "创建、读取、编辑或操作 Word 文档 (.docx / .dotx)。涵盖自动目录排版、页码页眉、样式替换、表格渲染与模板规范输出。",
@@ -1454,16 +1409,6 @@
     "Cancel Action": "取消操作",
     "Grant Permission": "授予权限",
     "Deny Permission": "拒绝权限",
-    "Antigravity Global Skill Management System": "全局技能智能管理系统",
-    "antigravity global skill management system": "全局技能智能管理系统",
-    "New Session Title Test": "新会话标题生成核验",
-    "new session title test": "新会话标题生成核验",
-    "Organize Desktop Images Into Folder": "桌面图片归类整理",
-    "organize desktop images into folder": "桌面图片归类整理",
-    "Can My PC Run Backrooms": "电脑后室游戏配置检测",
-    "can my pc run backrooms": "电脑后室游戏配置检测",
-    "GIF Animation Creation Tools": "GIF动图制作工具配置",
-    "gif animation creation tools": "GIF动图制作工具配置",
     "Interface Layout": "界面布局",
     "Knowledge Work": "知识办公",
     "Simplified interface for research, writing, and everyday tasks.": "专为研究、写作和日常任务打造的简化界面。",
@@ -1951,7 +1896,741 @@
     "Add variable": "添加变量",
     "Available directly inside your environment. Code running in the environment can read these values.": "直接在运行环境内部可用，环境中运行的代码可以读取这些值。",
     "No global environment variables saved yet.": "暂未保存全局环境变量。",
-    "The precursor to Helium for speed and efficiency": "Helium 的前代版本，兼顾速度与效率"
+    "The precursor to Helium for speed and efficiency": "Helium 的前代版本，兼顾速度与效率",
+    "No swarm in this conversation": "当前会话暂无蜂群协作",
+    "Swarms started in this conversation appear here automatically, with their board, members and @mention graph. Start one with /swarm.": "在此会话中启动的蜂群会自动显示在这里，包含看板、成员列表与 @ 协同拓扑图。输入 /swarm 即可启动。",
+    "Swarms started in this conversation appear here automatically, with their board, members and @mention graph. Start one with": "在此会话中启动的蜂群会自动显示在这里，包含看板、成员列表与 @ 协同拓扑图。发送",
+    "Watching for a swarm": "正在等待蜂群启动",
+    "Preferences": "偏好设置",
+    "Agent": "智能体",
+    "Permissions": "权限管理",
+    "Environments": "运行环境",
+    "Agent Access": "智能体访问",
+    "Workspaces": "工作区",
+    "Import": "导入",
+    "Give Feedback": "意见反馈",
+    "Workspace General": "工作区常规",
+    "Project General": "项目常规",
+    "Workspace Folders": "工作区文件夹",
+    "Project Folders": "项目文件夹",
+    "Workspace Agent": "工作区智能体",
+    "Show All": "显示全部",
+    "Show Less": "收起",
+    "Input Box": "输入框",
+    "Send message": "发送消息",
+    "Choose which key sends a message in the chat composer.": "选择在聊天输入框中用于发送消息的按键。",
+    "Configure your interface layout, chat input, application behavior, and workspace defaults.": "配置界面布局、聊天输入、应用行为和工作区默认设置。",
+    "App version": "应用版本",
+    "Enter to send": "按 Enter 发送",
+    "Send messages with the keyboard's Enter key instead of starting a new line.": "使用键盘 Enter 键直接发送消息，而非换行。",
+    "Send after the current tool call.": "当前工具调用结束后发送。",
+    "Press Cmd+Enter to send, Enter for a new line.": "按 Cmd+Enter 发送，按 Enter 换行。",
+    "Press Ctrl+Enter to send, Enter for a new line.": "按 Ctrl+Enter 发送，按 Enter 换行。",
+    "Press Enter to send, Shift+Enter for a new line.": "按 Enter 发送，按 Shift+Enter 换行。",
+    "New conversation button": "新建对话按钮",
+    "Which workspace the New Conversation button and keyboard shortcut start you in.": "设置点击“新建对话”按钮或使用快捷键时默认进入的工作区。",
+    "Hide name and email": "隐藏姓名和邮箱",
+    "Hide your name, email, and profile photo from the greeting, settings, and feedback screens.": "在欢迎页、设置和反馈界面中隐藏你的姓名、邮箱和头像。",
+    "Try out early-stage features before they ship. These may be changed or removed at any time. These features are experimental, and we make no guarantees about performance or functionality.": "在正式发布前抢先体验早期功能。这些功能随时可能变更或移除，属于实验性功能，我们不对其性能或稳定性作保证。",
+    "Copy version details": "复制版本详情",
+    "Copied version details": "已复制版本详情",
+    "Copied": "已复制",
+    "Saving…": "正在保存…",
+    "Saving...": "正在保存...",
+    "Saved": "已保存",
+    "Use full Git clones for Best of N": "为 Best of N 使用完整 Git 克隆",
+    "Give each Best of N fork its own clone of your Git repository instead of a copy-on-write overlay. Each fork is then a real repository, so commits it makes are kept when you choose it as the winner. Forks take longer to create, and the wait grows with the size of your repository.": "为每个 Best of N 分支创建独立的 Git 仓库克隆，而不是写时复制覆盖层。每个分支都是真实的仓库，因此在选为优胜方案后会保留其提交记录。但创建分支的耗时更长，且等待时间会随仓库体积增加。",
+    "This setting is turned off for your account.": "你的账号已关闭此设置。",
+    "Open settings menu": "打开设置菜单",
+    "Settings Unavailable": "设置不可用",
+    "Settings search results": "设置搜索结果",
+    "Clear search": "清除搜索",
+    "Not available": "不可用",
+    "Image preview not available": "图片预览不可用",
+    "Before": "修改前",
+    "After": "修改后",
+    "Before image": "修改前图片",
+    "After image": "修改后图片",
+    "Yes": "是",
+    "Chat Layout": "对话布局",
+    "Side Panel": "侧边面板",
+    "Bottom Panel": "底部面板",
+    "Accessibility": "无障碍",
+    "Fill": "铺满",
+    "Terminal placement": "终端位置",
+    "Choose where terminal sessions appear.": "选择终端会话显示的位置。",
+    "Markdown artifact width": "Markdown 工件宽度",
+    "Configure the default width of markdown artifacts.": "配置 Markdown 工件的默认显示宽度。",
+    "Context window indicator": "上下文窗口指示器",
+    "Context and quota indicator": "上下文与配额指示器",
+    "Show how full the context window is next to the send button. Click it for a breakdown.": "在发送按钮旁显示上下文窗口的占用情况，点击可查看明细。",
+    "Show how full the context window is next to the send button. Click it for a breakdown and to see your model quota.": "在发送按钮旁显示上下文窗口的占用情况，点击可查看明细及模型配额。",
+    "Floating chat input": "悬浮聊天输入框",
+    "Show a floating input bar at the bottom when the side panel is maximized.": "当侧边面板最大化时，在底部显示悬浮输入栏。",
+    "Custom context menus": "自定义右键菜单",
+    "Replace the default browser right-click menu with quick actions.": "使用快捷操作菜单替换浏览器默认右键菜单。",
+    "Screen reader mode": "屏幕阅读器模式",
+    "Optimize the interface and terminal output for screen readers.": "针对屏幕阅读器优化界面与终端输出。",
+    "Seasonal touches": "节日装扮",
+    "Small holiday details through Jan 1": "1 月 1 日前的节日小彩蛋",
+    "Language": "语言",
+    "Display language for the application interface": "应用界面的显示语言",
+    "Font": "字体",
+    "Font size": "字号",
+    "Configure voice mode and speech dictation preferences.": "配置语音模式和语音听写偏好设置。",
+    "Sound": "声音",
+    "Voice volume": "语音音量",
+    "Voices": "音色",
+    "Choose Antigravity's Voice": "选择 Antigravity 的音色",
+    "Previous voice": "上一个音色",
+    "Next voice": "下一个音色",
+    "Clear and friendly": "清晰友好",
+    "Confident and clear": "自信清晰",
+    "Warm and engaging": "温暖亲切",
+    "Warm and approachable": "温和易近",
+    "Deep and velvety": "低沉柔和",
+    "Light and precise": "轻快精准",
+    "Dictation languages": "听写语言",
+    "Constrain voice dictation to selected languages in priority order. Leave empty to auto-detect.": "按优先级顺序将语音听写限制为所选语言，留空则自动检测。",
+    "Selected dictation languages": "已选听写语言",
+    "Available dictation languages": "可选听写语言",
+    "Auto-detect (browser defaults)": "自动检测（浏览器默认）",
+    "Dictation language options": "听写语言选项",
+    "Click items to multi-select · Drag or ‹/› pills to reorder": "点击项目可多选 · 拖动或点击 ‹/› 标签可调整顺序",
+    "#1 Primary": "#1 首选",
+    "Native audio dictation": "原生音频听写",
+    "Send the recorded audio clip alongside unedited dictated text for Gemini models.": "为 Gemini 模型同步发送录制的音频片段及未经编辑的听写文本。",
+    "Save audio recordings": "保存录音",
+    "Only stored on your machine.": "仅存储在你的本地设备上。",
+    "Recordings": "录音记录",
+    "No recordings": "暂无录音",
+    "Reset to auto": "重置为自动",
+    "Microphone access is blocked by your operating system. Grant microphone permission in System Settings and try again.": "操作系统已阻止麦克风访问权限。请在系统设置中授予麦克风权限后重试。",
+    "No microphone was found on this machine. Connect or enable an input device and try again.": "未在此设备上检测到麦克风。请连接或启用输入设备后重试。",
+    "Microphone is already in use by another recording session.": "麦克风正被其他录音会话占用。",
+    "Microphone capture is not supported in this environment.": "当前环境不支持麦克风采集。",
+    "Microphone capture failed.": "麦克风采集失败。",
+    "Manage your notification preferences.": "管理你的通知偏好设置。",
+    "Chime volume": "提示音音量",
+    "Play a sound when your action is needed or the agent finishes.": "当需要你操作或智能体完成任务时播放提示音。",
+    "Show system notifications when your action is needed or the agent finishes.": "当需要你操作或智能体完成任务时显示系统通知。",
+    "VS Code Default": "VS Code 默认",
+    "Honors standard VS Code shortcuts without collisions (e.g. ⌘L Focus Input, ⌘⇧L New Conversation, ⌘⇧A Picker, ⌘⇧, Settings).": "保留标准 VS Code 快捷键且避免冲突（例如 ⌘L 聚焦输入框、⌘⇧L 新建对话、⌘⇧A 选择器、⌘⇧, 设置）。",
+    "Honors standard VS Code shortcuts without collisions (e.g. Ctrl+L Focus Input, Ctrl+Shift+L New Conversation, Ctrl+Shift+A Picker, Ctrl+Shift+, Settings).": "保留标准 VS Code 快捷键且避免冲突（例如 Ctrl+L 聚焦输入框、Ctrl+Shift+L 新建对话、Ctrl+Shift+A 选择器、Ctrl+Shift+, 设置）。",
+    "Antigravity (AGY) Style": "Antigravity (AGY) 风格",
+    "Uses standalone Antigravity chords (e.g. ⌘I Focus Input, ⌘⇧O New Conversation, ⌘K Picker in chat, ⌘, Settings, ⌘[/] History). Replaces Go to Symbol (⌘⇧O) and Trigger Suggest (⌘I), and rebinds VS Code Settings to ⌘⌥,.": "使用独立的 Antigravity 组合快捷键（例如 ⌘I 聚焦输入框、⌘⇧O 新建对话、⌘K 对话内选择器、⌘, 设置、⌘[/] 历史记录）。这将覆盖“转到符号 (⌘⇧O)”和“触发建议 (⌘I)”，并将 VS Code 设置重绑定为 ⌘⌥,。",
+    "Uses standalone Antigravity chords (e.g. Ctrl+I Focus Input, Ctrl+Shift+O New Conversation, Ctrl+K Picker in chat, Ctrl+, Settings, Ctrl+[/] History). Replaces Go to Symbol (Ctrl+Shift+O) and Trigger Suggest (Ctrl+I), and rebinds VS Code Settings to Ctrl+Alt+,.": "使用独立的 Antigravity 组合快捷键（例如 Ctrl+I 聚焦输入框、Ctrl+Shift+O 新建对话、Ctrl+K 对话内选择器、Ctrl+, 设置、Ctrl+[/] 历史记录）。这将覆盖“转到符号 (Ctrl+Shift+O)”和“触发建议 (Ctrl+I)”，并将 VS Code 设置重绑定为 Ctrl+Alt+,。",
+    "Manage your keybinding scheme and customize shortcuts in VS Code.": "管理你的键位方案，并在 VS Code 中自定义快捷键。",
+    "Keybinding Scheme": "键位方案",
+    "Choose between non-colliding VS Code defaults or standalone Antigravity chords.": "在无冲突的 VS Code 默认快捷键或独立的 Antigravity 组合快捷键之间选择。",
+    "Customize Shortcuts": "自定义快捷键",
+    "All active Antigravity shortcuts and user keybinding overrides are managed directly by VS Code.": "所有生效的 Antigravity 快捷键及用户自定义键位覆盖均由 VS Code 直接管理。",
+    "VS Code keyboard shortcuts": "VS Code 键盘快捷键",
+    "Open Keyboard Shortcuts": "打开键盘快捷键",
+    "This shortcut is reserved by browser tabs and may not trigger in Web mode. It works in the Desktop Hub or installed PWA.": "此快捷键已被浏览器标签页保留，在网页模式下可能无法触发，但在桌面客户端或已安装的 PWA 中可正常使用。",
+    "managed by application menu": "由应用菜单管理",
+    "Press keys...": "请按下快捷键...",
+    "Stop Editing": "停止编辑",
+    "Cancel recording": "取消录制",
+    "Edit Shortcut": "编辑快捷键",
+    "Add Shortcut": "添加快捷键",
+    "Remove Shortcut": "移除快捷键",
+    "Reset to Default": "重置为默认",
+    "Managed by application menu": "由应用菜单管理",
+    "reserved for sidebar switching": "保留用于切换侧边栏",
+    "Enter always submits. This adds a second shortcut.": "Enter 始终用于提交，此处可添加第二个快捷键。",
+    "Pin / Unpin Conversation": "置顶 / 取消置顶对话",
+    "Terminal: Select All": "终端：全选",
+    "Open Conversation in New Tab": "在新标签页中打开对话",
+    "Click": "单击",
+    "Middle Click": "中键点击",
+    "Reset All to Defaults": "全部重置为默认",
+    "Reset all shortcuts to defaults": "将所有快捷键重置为默认",
+    "No keyboard shortcuts found matching your filter.": "未找到符合筛选条件的键盘快捷键。",
+    "Start Voice Recording": "开始录音",
+    "Stop Voice Recording": "停止录音",
+    "Mute Voice Mic": "静音麦克风",
+    "Mute Voice Speaker": "静音扬声器",
+    "Search Settings": "搜索设置",
+    "Side Question Selection": "侧边追问选中内容",
+    "Move Conversation Up": "上移对话",
+    "Move Conversation Down": "下移对话",
+    "Terminal: Add to Chat": "终端：添加到对话",
+    "Resolve / Return to Inbox": "解决 / 退回收件箱",
+    "Jump to Previous Prompt": "跳转到上一条提示词",
+    "Jump to Next Prompt": "跳转到下一条提示词",
+    "Mark This Conversation as Read": "将此对话标记为已读",
+    "Mark This Conversation as Unread": "将此对话标记为未读",
+    "Move to New Group": "移动到新分组",
+    "Download Diagnostics": "下载诊断信息",
+    "Connect to SSH Host…": "连接到 SSH 主机…",
+    "Stop SSH Server…": "停止 SSH 服务器…",
+    "Switch to This Computer": "切换到此计算机",
+    "Previous Side Panel Tab": "上一个侧边面板标签页",
+    "Next Side Panel Tab": "下一个侧边面板标签页",
+    "Collapse All Folders": "折叠所有文件夹",
+    "Expand All Folders": "展开所有文件夹",
+    "Cancel Generation": "取消生成",
+    "Submit Prompt (Alternate to Enter)": "提交提示词（Enter 的备用快捷键）",
+    "Ask": "询问",
+    "Auto": "自动",
+    "Block": "阻止",
+    "Run commands in sandbox; ask before sensitive operations.": "在沙箱中运行命令，敏感操作前询问。",
+    "Automatically decide if commands run.": "自动决定是否执行命令。",
+    "Enter target...": "输入目标...",
+    "Wildcard (*) sites are not supported. Enter a specific site like example.com.": "不支持通配符 (*) 站点，请输入具体站点（例如 example.com）。",
+    "Back to Browser": "返回浏览器",
+    "Settings → Browser → Browser Subagent": "设置 → 浏览器 → 浏览器子智能体",
+    "Back to Permissions": "返回权限",
+    "Settings → Permissions": "设置 → 权限",
+    "Approved Sites": "已批准站点",
+    "One list for all websites the agent can visit or read. Accessible from both Permissions and Browser.": "统一管理智能体可访问或读取的所有网站列表，可从“权限”和“浏览器”两处访问。",
+    "Site Access": "站点访问",
+    "Websites allowed, asked, or blocked for the agent. Clicking \"Always allow\" on a prompt adds the site here.": "设置允许、询问或阻止智能体访问的网站。在提示中选择“始终允许”后，站点会添加到此处。",
+    "e.g., example.com": "例如：example.com",
+    "Add site": "添加站点",
+    "Browser File Downloads": "浏览器文件下载",
+    "Allow or block sites from saving files to your computer through the built-in browser.": "允许或阻止站点通过内置浏览器将文件保存到你的电脑。",
+    "Download files": "下载文件",
+    "Allow/deny agent browser file downloads from specific sites.": "允许或拒绝智能体浏览器从特定站点下载文件。",
+    "Machine": "本机",
+    "Inherits your Global Permissions when working in these conversations.": "在这些对话中工作时继承你的全局权限。",
+    "Inherits your Global Permissions when working in this project.": "在此项目中工作时继承你的全局权限。",
+    "Permission Details": "权限详情",
+    "Also includes Global Permissions when working in these conversations.": "在这些对话中工作时还会包含全局权限。",
+    "Also includes Global Permissions when working in this project.": "在此项目中工作时还会包含全局权限。",
+    "This project was created for an automation.": "此项目是为自动化任务创建的。",
+    "Configure the websites the agent can visit or read.": "配置智能体可访问或读取的网站。",
+    "Plugin permissions": "插件权限",
+    "Changes plugins can make without asking.": "插件无需询问即可执行的更改。",
+    "Configure GitHub access policies.": "配置 GitHub 访问策略。",
+    "Modify permissions for file and terminal tools.": "修改文件和终端工具的权限。",
+    "Permission Settings": "权限设置",
+    "This request requires approval in the desktop app.": "此请求需要在桌面应用中审批。",
+    "Available in a moment": "稍后可用",
+    "Control what the agent can access and run without asking for approval.": "控制智能体无需审批即可访问和运行的内容。",
+    "No cookies found for the selected sites in Chrome.": "在 Chrome 中未找到所选站点的 Cookie。",
+    "Cleared built-in browser data": "已清除内置浏览器数据",
+    "Cleared built-in browser history": "已清除内置浏览器历史记录",
+    "Cookies by Site": "按站点查看 Cookie",
+    "Clear Browsing Data?": "清除浏览数据？",
+    "Choose what to clear from the built-in browser. It can't be undone.": "选择要从内置浏览器中清除的数据。此操作无法撤销。",
+    "Browsing history": "浏览历史记录",
+    "Visited URLs and autocomplete suggestions.": "已访问的 URL 和自动补全建议。",
+    "Cookies and other site data": "Cookie 和其他站点数据",
+    "Cookies, site storage and cache. Signs you out of all sites in the built-in browser and reloads its open tabs.": "Cookie、站点存储和缓存。会退出内置浏览器中的所有站点并重新加载已打开的标签页。",
+    "An agent is using the built-in browser. Clearing its data signs the agent out of sites and may interrupt its task.": "有智能体正在使用内置浏览器。清除数据会退出智能体登录的站点，并可能中断其任务。",
+    "Couldn't clear browsing data. Try again.": "无法清除浏览数据，请重试。",
+    "Couldn't load Chrome profiles.": "无法加载 Chrome 配置文件。",
+    "Couldn't load Chrome sites.": "无法加载 Chrome 站点。",
+    "Loading Chrome profiles…": "正在加载 Chrome 配置文件…",
+    "Loading Chrome sites…": "正在加载 Chrome 站点…",
+    "No local Chrome profile available. Managed and work profiles are excluded.": "没有可用的本地 Chrome 配置文件。已排除托管和工作配置文件。",
+    "No sites have cookies in this Chrome profile.": "此 Chrome 配置文件中没有包含 Cookie 的站点。",
+    "Sites in Chrome": "Chrome 中的站点",
+    "Update": "更新",
+    "Sign in directly on Google.": "直接在 Google 上登录。",
+    "Signed in here · Available in Chrome": "已在此处登录 · Chrome 中可用",
+    "Signed in in Chrome": "已在 Chrome 中登录",
+    "Loading cookies…": "正在加载 Cookie…",
+    "Couldn't load cookies.": "无法加载 Cookie。",
+    "No sites have cookies in the built-in browser.": "内置浏览器中没有包含 Cookie 的站点。",
+    "Sites with cookies": "包含 Cookie 的站点",
+    "Chrome profile": "Chrome 配置文件",
+    "Select Chrome profile": "选择 Chrome 配置文件",
+    "Choose sites to sign into using your Chrome sessions. Nothing is selected until you choose it.": "选择要使用 Chrome 会话登录的站点。在你选择前不会选中任何站点。",
+    "Cookies the built-in browser stores for each site. Deleting a site's cookies usually signs you out of it. Other site data (local storage, IndexedDB, cache) is cleared only by Browsing data → Clear.": "内置浏览器为各站点存储的 Cookie。删除某站点的 Cookie 通常会退出该站点的登录。其他站点数据（本地存储、IndexedDB、缓存）仅通过“浏览数据 → 清除”删除。",
+    "Back to Cookies by Site": "返回按站点查看 Cookie",
+    "Import from Chrome": "从 Chrome 导入",
+    "Import selected": "导入所选项",
+    "Remote": "远程",
+    "Folder where files downloaded in the built-in browser are saved.": "内置浏览器下载的文件保存位置。",
+    "Allow, ask, or block websites the agent can visit in the browser or read directly (same list as Permissions). Browser subagent requires Google Chrome.": "允许、询问或阻止智能体可在浏览器中访问或直接读取的网站（与“权限”共用同一列表）。浏览器子智能体需要 Google Chrome。",
+    "Allow, ask, or block websites the agent can visit in the browser or read directly (same list as Permissions). Browser subagent runs in the built-in browser, so no separate browser install is needed.": "允许、询问或阻止智能体可在浏览器中访问或直接读取的网站（与“权限”共用同一列表）。浏览器子智能体在内置浏览器中运行，无需额外安装浏览器。",
+    "Configure allowed and denied URLs for the browser subagent (invoked with /browser). Requires Google Chrome.": "配置浏览器子智能体（通过 /browser 调用）的允许和拒绝 URL 列表。需要 Google Chrome。",
+    "Configure allowed and denied URLs for the browser subagent. It runs in the built-in browser, so no separate browser install is needed.": "配置浏览器子智能体的允许和拒绝 URL 列表。它在内置浏览器中运行，无需额外安装浏览器。",
+    "Configure built-in browser, link opening, and browser subagent preferences.": "配置内置浏览器、链接打开方式和浏览器子智能体偏好设置。",
+    "Download location": "下载位置",
+    "Block all browser JavaScript execution.": "阻止所有浏览器 JavaScript 执行。",
+    "Allow full browser script execution without prompting.": "无需提示即可允许执行全部浏览器脚本。",
+    "Prompt for approval before running browser scripts.": "运行浏览器脚本前提示审批。",
+    "Browsing data": "浏览数据",
+    "Clear history, cookies and site data from the built-in browser, or manage cookies for each site.": "清除内置浏览器中的历史记录、Cookie 和站点数据，或按站点管理 Cookie。",
+    "Clear visited URLs and autocomplete suggestions from side panel preview.": "清除侧边栏预览中已访问的 URL 和自动补全建议。",
+    "Clear visited URLs and autocomplete suggestions from the built-in browser.": "清除内置浏览器中已访问的 URL 和自动补全建议。",
+    "API key saved.": "API 密钥已保存。",
+    "API key reset.": "API 密钥已重置。",
+    "API key deleted.": "API 密钥已删除。",
+    "Relaunching...": "正在重启...",
+    "Relaunch": "重启",
+    "API Keys": "API 密钥",
+    "Gemini API Key": "Gemini API 密钥",
+    "Active": "生效中",
+    "Resetting...": "正在重置...",
+    "Saved Gemini API key": "已保存 Gemini API 密钥",
+    "Gemini API key": "Gemini API 密钥",
+    "Enter API key": "输入 API 密钥",
+    "Hide API key": "隐藏 API 密钥",
+    "Show API key": "显示 API 密钥",
+    "Add your Google AI Studio key to use Gemini models at API pricing for chats on this computer.": "添加你的 Google AI Studio 密钥，以按 API 计价在本机对话中使用 Gemini 模型。",
+    "Banked resets vault": "备用重置额度库",
+    "Daily": "每日",
+    "Weekly": "每周",
+    "Gemini limits": "Gemini 限额",
+    "Gemini quota reset": "Gemini 配额重置",
+    "Use 1 banked reset?": "使用 1 次备用重置额度？",
+    "Reset Gemini usage": "重置 Gemini 用量",
+    "You still have at least 20% quota remaining. Unused quota won't carry over.": "你当前仍剩余至少 20% 配额。未使用的配额不会结转。",
+    "Resetting Gemini usage": "正在重置 Gemini 用量",
+    "Could not reset quota right now. Please try again in a moment.": "当前无法重置配额，请稍后再试。",
+    "available": "可用",
+    "Your Gemini usage does not need a reset right now (all covered limits are already at 100%).": "你的 Gemini 用量当前无需重置（所有涵盖的限额均已达到 100%）。",
+    "Only your Google One family plan manager can redeem banked resets.": "仅限 Google One 家庭套餐管理员兑换备用重置额度。",
+    "Banked resets cannot be used right now.": "当前无法使用备用重置额度。",
+    "Banked Resets": "备用重置额度",
+    "Refill your Gemini limits to 100%. The soonest-expiring reset is used first.": "将你的 Gemini 限额恢复至 100%。优先使用最早到期的重置额度。",
+    "Use reset": "使用重置",
+    "Covered by Banked Resets": "包含在备用重置额度内",
+    "(opens in your browser)": "（在浏览器中打开）",
+    "Pay-as-you-go enabled.": "已启用按量付费。",
+    "Usage past limits draws from prepaid AI credits.": "超出限额的用量将从预付 AI 额度中扣除。",
+    "Refreshing...": "正在刷新...",
+    "No quota information available.": "暂无可用配额信息。",
+    "% left": "% 剩余",
+    "Orchestrator Settings": "编排器设置",
+    "Choose the models Orchestrator uses. A larger, smarter orchestrator model with a faster, cheaper executor gives high quality for fewer tokens.": "选择 Orchestrator 使用的模型。搭配更强大、更智能的编排模型与更快速、更经济的执行模型，可用更少的 Token 获得高质量结果。",
+    "Default uses server-managed routing and Orchestrator quota. Custom pins specific models for orchestration and execution.": "默认模式使用服务端托管路由与 Orchestrator 配额。自定义模式可为编排与执行固定指定模型。",
+    "Orchestrator model selection": "Orchestrator 模型选择",
+    "Orchestrator Model": "规划编排模型",
+    "Plans the work, makes design decisions, and reviews the result. Pick a top-tier model. You can also pick one per conversation from the Orchestrator row in the model menu.": "负责规划任务、制定设计决策并审核结果。建议选择顶级模型。你也可以在模型菜单的 Orchestrator 行中为单个对话单独指定。",
+    "Executor Model": "快速执行模型",
+    "Carries out the plan: searches, edits, builds, and tests. Pick a faster, cheaper model.": "负责执行计划：搜索、编辑、构建与测试。建议选择更快速、更经济的模型。",
+    "Available AI credits:": "可用 AI 额度：",
+    "Guided model selection": "智能推荐思考档位",
+    "Use each model's recommended thinking level. Turn off to choose thinking levels manually.": "使用每个模型推荐的思考级别。关闭后可手动选择思考级别。",
+    "For Antigravity Business consumption options, see documentation.": "有关 Antigravity Business 的消费选项，请参阅文档。",
+    "No token data available.": "暂无可用 Token 数据。",
+    "Failed to toggle plugin. Please try again.": "切换插件状态失败，请重试。",
+    "Failed to delete plugin. Please try again.": "删除插件失败，请重试。",
+    "Plugin removal is not available.": "不支持移除插件。",
+    "Failed to delete plugin.": "删除插件失败。",
+    "Path copied!": "路径已复制！",
+    "Org required": "组织强制要求",
+    "Org recommended": "组织推荐",
+    "Required by your organization": "由你的组织强制要求",
+    "Loading workspace plugins...": "正在加载工作区插件...",
+    "Connecting to language server...": "正在连接到语言服务器...",
+    "Workspace Settings": "工作区设置",
+    "Configure workspace-specific permissions, resources, and plugins.": "配置工作区专属的权限、资源和插件。",
+    " (experimental)": "（实验性）",
+    "Plugin operations are not supported in this environment.": "此环境不支持插件操作。",
+    "Loading plugins...": "正在加载插件...",
+    "Plugin Operation Error:": "插件操作错误：",
+    "No description available.": "暂无描述。",
+    "Downloading...": "正在下载...",
+    "Download": "下载",
+    "Unknown Server": "未知服务器",
+    "Blocked by organization policy": "已被组织策略阻止",
+    "Paste auth code": "粘贴授权码",
+    "Click to disable tool": "点击禁用工具",
+    "Click to enable tool": "点击启用工具",
+    "Authenticate": "验证",
+    "Sign out of this server?": "退出此服务器？",
+    "MCP Servers Disabled": "MCP 服务器已禁用",
+    "Your administrator has disabled MCP servers for this workspace.": "管理员已为此工作区禁用 MCP 服务器。",
+    "Open MCP Config": "打开 MCP 配置",
+    "MCP Configuration Error:": "MCP 配置错误：",
+    "Loading MCP servers...": "正在加载 MCP 服务器...",
+    "No MCP servers installed": "尚未安装 MCP 服务器",
+    "Use Add MCP to browse the store, or add a custom server via the MCP config.": "点击“添加 MCP”浏览商店，或通过 MCP 配置文件添加自定义服务器。",
+    "Use Add MCP to browse the store.": "点击“添加 MCP”浏览商店。",
+    "Organization MCP Allowlist (Read-Only)": "组织 MCP 允许列表（只读）",
+    "These MCP allowlist rules are enforced by your organization's administrator.": "这些 MCP 允许列表规则由你的组织管理员强制执行。",
+    "No MCP servers are currently allowed by your organization.": "你的组织当前未允许任何 MCP 服务器。",
+    "Pre Tool Use": "工具调用前 (Pre Tool Use)",
+    "Post Tool Use": "工具调用后 (Post Tool Use)",
+    "Pre Invocation": "模型调用前 (Pre Invocation)",
+    "Post Invocation": "模型调用后 (Post Invocation)",
+    "All tools (*)": "全部工具 (*)",
+    "Hook will trigger if any tool is executed.": "执行任意工具时都会触发钩子。",
+    "Fires before a tool step executes.": "在工具步骤执行前触发。",
+    "Fires after a tool step completes.": "在工具步骤完成后触发。",
+    "Fires before the model is called.": "在调用模型前触发。",
+    "Fires after tool calls finish.": "在工具调用结束后触发。",
+    "Fires when the execution loop terminates.": "在执行循环结束时触发。",
+    "Command is required": "必须填写命令",
+    "Timeout:": "超时：",
+    "Command:": "命令：",
+    "Matcher:": "匹配器：",
+    "Add Handler": "添加处理程序",
+    "Options": "选项",
+    "Must be positive": "必须为正数",
+    "Add Hook Card": "添加钩子卡片",
+    "Configuration saved successfully!": "配置已成功保存！",
+    "Hook with this name already exists": "已存在同名钩子",
+    "Are you sure you want to delete this handler?": "确定要删除此处理程序吗？",
+    "Are you sure you want to delete this hook card?": "确定要删除此钩子卡片吗？",
+    "Loading hooks...": "正在加载钩子...",
+    "Agent Hooks Configuration": "智能体钩子配置",
+    "+ Add Hook": "+ 添加钩子",
+    "New hook name": "新钩子名称",
+    "Save Configuration": "保存配置",
+    "Manage Hooks": "管理钩子",
+    "Default Plugins": "默认插件",
+    "Include Jetski default plugins": "包含 Jetski 默认插件",
+    "Include default plugins, such as default skills.": "包含默认插件（如默认技能）。",
+    "When enabled, the agent will include default plugins, including default skills.": "启用后，智能体将包含默认插件（包括默认技能）。",
+    "Hooks": "钩子",
+    "Manage hooks": "管理钩子",
+    "Configure hooks that run on agent lifecycle events.": "配置在智能体生命周期事件上运行的钩子。",
+    "Add MCP Servers": "添加 MCP 服务器",
+    "MCP Install Error:": "MCP 安装错误：",
+    "Plugins are unavailable until your organization's policy loads.": "在组织策略加载完成前，插件暂不可用。",
+    "Plugins are disabled by your organization. Built-in plugins remain active.": "你的组织已禁用插件。内置插件仍保持启用。",
+    "The plugin marketplace is disabled by your organization.": "你的组织已禁用插件市场。",
+    "Allow, ask, or block websites the agent can visit in the browser or read directly (same list as Permissions). Browser subagent requires": "允许、询问或阻止智能体可在浏览器中访问或直接读取的网站（与“权限”共用同一列表）。浏览器子智能体需要",
+    "Configure allowed and denied URLs for the browser subagent (invoked with /browser). Requires": "配置浏览器子智能体（通过 /browser 调用）的允许和拒绝 URL 列表。需要",
+    "For Antigravity Business consumption options, see": "有关 Antigravity Business 的消费选项，请参阅",
+    "documentation": "文档",
+    "when working in these conversations.": "在这些对话中工作时。",
+    "Powered by Gemini Live · You can change this in": "由 Gemini Live 提供支持 · 你稍后可在",
+    "later.": "中更改。",
+    "Chrome blocked cookie access while running. Open": "Chrome 运行时阻止了 Cookie 访问。请在 Chrome 中打开",
+    "in Chrome, turn on remote debugging, then try again.": "，开启远程调试后重试。",
+    "Give each Best of N fork its own clone of your Git repository instead of a copy-on-write overlay. Each fork is then a real repository, so commits it makes are kept when you choose it as the winner. Forks take longer to create, and the wait grows with the size of your repository. See": "为每个 Best of N 分支提供独立的 Git 仓库克隆，而非写时复制叠加层。每个分支都是真实仓库，当你将其选为胜出方案时，其提交记录将被保留。创建分支耗时更长，且等待时间随仓库大小增加。请参阅",
+    "Validation timed out.": "验证超时。",
+    "Validate": "验证",
+    "Validating setup script…": "正在验证初始化脚本…",
+    "Setup script ran successfully.": "初始化脚本运行成功。",
+    "Setup script failed.": "初始化脚本运行失败。",
+    "Other plan options": "其他方案选项",
+    "Couldn't delete your data. Try again.": "无法删除您的数据，请重试。",
+    "You cannot sign out from Remote Control. Please sign out on your local application.": "无法从远程控制退出登录。请在本地应用中退出登录。",
+    "You are logged in using Application Default Credentials (ADC). To log out, undo any changes to ~/.gemini/config/config.json (or unset AGY_ADC_AUTH if launched from terminal) and restart the application.": "您正在使用应用程序默认凭据（ADC）登录。如需退出登录，请撤销对 ~/.gemini/config/config.json 的所有更改（如果是从终端启动，请取消设置 AGY_ADC_AUTH），然后重启应用。",
+    "You are logged in using environment credentials and cannot sign out from the application.": "您正在使用环境凭据登录，无法从应用中退出登录。",
+    "Organization: ": "组织：",
+    "Project ID: ": "项目 ID：",
+    "Location: ": "位置：",
+    "Your plan": "您的方案",
+    "Your plan (ADC)": "您的方案（ADC）",
+    "Authenticated via Enterprise Gateway": "已通过企业网关认证",
+    "Manage": "管理",
+    "Google One referral": "Google One 推荐",
+    "Share your referral link with friends": "与好友分享您的推荐链接",
+    "Invite a Friend": "邀请好友",
+    "Project required": "需要项目",
+    "License required": "需要许可证",
+    "A Google Cloud project is required to use Antigravity.": "使用 Antigravity 需要一个 Google Cloud 项目。",
+    "A license or project selection is required to use Antigravity.": "使用 Antigravity 需要选择许可证或项目。",
+    "Select Project": "选择项目",
+    "Manage License": "管理许可证",
+    "Managed by Enterprise Gateway": "由企业网关管理",
+    "Hidden": "已隐藏",
+    "Signing Out...": "正在退出登录...",
+    "Not signed in": "未登录",
+    "Sign In": "登录",
+    "Toggle Google Cloud projects": "切换 Google Cloud 项目",
+    "No license available for this project and location": "此项目和位置没有可用的许可证",
+    "Provide Google Cloud Project": "提供 Google Cloud 项目",
+    "Your Antigravity use will be associated with provided project.": "您的 Antigravity 使用情况将与所提供的项目关联。",
+    "Choose Region": "选择区域",
+    "Select License": "选择许可证",
+    "Contact your administrator to set up Gemini Enterprise for this project": "请联系管理员为此项目配置 Gemini Enterprise",
+    "Failed to inspect license for this project": "无法检查此项目的许可证",
+    "Your Antigravity use will be associated with provided project. Make sure you trust the project ID before proceeding. Account activity and data may be logged by your organization.": "您的 Antigravity 使用情况将与所提供的项目关联。继续前请确保您信任该项目 ID。账号活动和数据可能会被您的组织记录。",
+    "Select Billing Model": "选择计费模式",
+    "Billing model": "计费模式",
+    "Subscription": "订阅制",
+    "Use Antigravity through your Gemini subscription.": "通过您的 Gemini 订阅使用 Antigravity。",
+    "Pay As You Go": "按量付费",
+    "Pay only for the tokens you use, billed through Gemini platform.": "仅按您使用的 Token 付费，通过 Gemini 平台计费。",
+    "Choose a Subscription": "选择订阅方案",
+    "Available licenses": "可用许可证",
+    "Other License": "其他许可证",
+    "Auto-assignment not configured": "未配置自动分配",
+    "Select your license": "选择您的许可证",
+    "Loading licenses...": "正在加载许可证...",
+    "Submitting...": "正在提交...",
+    "Confirm Selection": "确认选择",
+    "Gemini Enterprise": "Gemini Enterprise",
+    "Use a Gemini Enterprise license purchased on your own Google Cloud project.": "使用您在自有 Google Cloud 项目上购买的 Gemini Enterprise 许可证。",
+    "Gemini platform API": "Gemini 平台 API",
+    "Pay only for the tokens you use, billed through Gemini platform API.": "仅按您使用的 Token 付费，通过 Gemini 平台 API 计费。",
+    "Limited usage at no cost": "免费额度（有限使用）",
+    "Limited usage, billed through Google One": "有限使用，通过 Google One 计费",
+    "Higher usage limits, billed through Google One": "更高使用限额，通过 Google One 计费",
+    "Higher usage limits": "更高使用限额",
+    "I have a Gemini Enterprise plan or a Google Cloud project": "我有 Gemini Enterprise 方案或 Google Cloud 项目",
+    "Your plans": "您的方案",
+    "Available plans": "可用方案",
+    "No plan found": "未找到方案",
+    "No plan found for this account. Antigravity may not be set up or available for your organization yet.": "未找到此账号的方案。Antigravity 可能尚未为您的组织配置或尚未可用。",
+    "Get access through my organization": "通过我的组织获取访问权限",
+    "Request access": "申请访问权限",
+    "Free tier conversations may be used to improve Google products and AI models, and may be reviewed by people. Avoid sharing confidential information.": "免费版对话可能用于改进 Google 产品和 AI 模型，并可能由人工审阅。请勿分享机密信息。",
+    "Pay-as-you-go selection is not configured.": "未配置按量付费选项。",
+    "Plan selection is not configured.": "未配置方案选择。",
+    "Loading plans...": "正在加载方案...",
+    "Couldn't generate a new pairing code. Try again.": "无法生成新的配对码，请重试。",
+    "QR code": "二维码",
+    "Remote Control link": "远程控制链接",
+    "Pair a new device": "配对新设备",
+    "Continue your work from another device with Remote Control. Scan the QR code or open the link below.": "通过远程控制在另一台设备上继续工作。请扫描二维码或打开下方链接。",
+    "Preparing pairing code…": "正在准备配对码…",
+    "Remote Control is still starting up. Try again in a moment.": "远程控制仍在启动中，请稍后重试。",
+    "Couldn't prepare a pairing code. Try again.": "无法准备配对码，请重试。",
+    "10-digit pairing code": "10 位配对码",
+    "New code": "重新生成",
+    "Previous 10-digit code was replaced. Earlier unused QR links stay valid until they expire.": "之前的 10 位配对码已被替换。此前未使用的二维码链接在过期前仍然有效。",
+    "Pairing code expired": "配对码已过期",
+    "Generate new code": "生成新配对码",
+    "One-time Remote Control pairing link": "一次性远程控制配对链接",
+    "One-time link — don't share in chat": "一次性链接——请勿在聊天中分享",
+    "Single-use for one device; using either the code or QR link expires both. Requests without a valid code or link are automatically denied.": "仅限单台设备单次使用；使用配对码或二维码链接中的任一项都会使两者同时失效。不含有效配对码或链接的请求将被自动拒绝。",
+    "Expires in ": "过期倒计时：",
+    "These settings can only be changed on the computer running the app, not from a remote session.": "这些设置只能在运行该应用的电脑上更改，无法从远程会话中更改。",
+    "Enter device name...": "输入设备名称...",
+    "Loading Remote Control QR code…": "正在加载远程控制二维码…",
+    "A label for this computer when you connect from another device. Changing it reconnects.": "从其他设备连接时用于标识此电脑的名称。修改后将重新连接。",
+    "Generate a one-time pairing code or QR link to connect another device.": "生成一次性配对码或二维码链接以连接其他设备。",
+    "Windows Subsystem for Linux": "适用于 Linux 的 Windows 子系统（WSL）",
+    "Connected": "已连接",
+    "Local Windows environment": "本地 Windows 环境",
+    "The app is currently connected to a WSL distro. Reopening locally relaunches it directly on Windows.": "应用当前已连接到 WSL 发行版。在本地重新打开将会直接在 Windows 上重启应用。",
+    "Custom Header": "自定义请求头",
+    "Global (all projects)": "全局（所有项目）",
+    "No KEY=VALUE entries found in .env text.": "在 .env 文本中未找到 KEY=VALUE 条目。",
+    "Value is required.": "值不能为空。",
+    "Key is required.": "键名不能为空。",
+    "Cookie name is required.": "Cookie 名称不能为空。",
+    "Query param is required.": "查询参数不能为空。",
+    "Placeholder env var is required.": "占位环境变量不能为空。",
+    "Secret value is required.": "密钥值不能为空。",
+    "At least one allowed host is required.": "至少需要指定一个允许的主机。",
+    "Name is required.": "名称不能为空。",
+    "Project: ": "项目：",
+    "Replace environment variable: ": "替换环境变量：",
+    "Replace secret: ": "替换密钥：",
+    "Add environment variable: ": "添加环境变量：",
+    "Add network secret: ": "添加网络密钥：",
+    "Add Environment Variable": "添加环境变量",
+    "Add Network Secret": "添加网络密钥",
+    "Query param": "查询参数",
+    "Cookie name": "Cookie 名称",
+    "Header name": "请求头名称",
+    "Type": "类型",
+    "Network Secret": "网络密钥",
+    "Environment Variable": "环境变量",
+    "Code in the environment can read this value directly. Use Network Secrets for API keys instead.": "环境中的代码可直接读取此值。如需存储 API 密钥，请改用网络密钥。",
+    "Never exposed inside your environment. The proxy injects this secret only on requests to allowed hosts.": "绝不会暴露在您的环境中。代理仅在向允许的主机发起请求时注入此密钥。",
+    "Paste a single KEY=VALUE line or fill fields below": "粘贴单行 KEY=VALUE，或在下方填写字段",
+    "Paste .env": "粘贴 .env",
+    "Paste .env entries": "粘贴 .env 条目",
+    "Parse .env": "解析 .env",
+    "Name": "名称",
+    "e.g. App Environment": "例如：应用环境",
+    "e.g. Service API Key": "例如：服务 API 密钥",
+    "Key": "键名",
+    "New value": "新值",
+    "Value": "值",
+    "Enter value (hidden after saving; multiline supported)": "输入值（保存后隐藏，支持多行）",
+    "New secret value": "新密钥值",
+    "Secret value": "密钥值",
+    "Paste secret key (hidden after saving)": "粘贴密钥（保存后隐藏）",
+    "Allowed hosts": "允许的主机",
+    "At least one host is required (comma-separated). Leaving this empty does not allow all hosts.": "至少需要一个主机（用逗号分隔）。留空并不表示允许所有主机。",
+    "Auth format": "认证格式",
+    "Header prefix (optional)": "请求头前缀（可选）",
+    "e.g. Api-Token ": "例如：Api-Token ",
+    "Username (optional)": "用户名（可选）",
+    "Placeholder env var": "占位环境变量",
+    "Your environment gets a fake placeholder value under this name. The proxy swaps in the real secret only on requests to allowed hosts.": "您的环境会在此变量名下获得一个伪造的占位值。代理仅在向允许的主机发起请求时将其替换为真实密钥。",
+    "Scope": "作用域",
+    "Replace Variable": "替换变量",
+    "Replace Secret": "替换密钥",
+    "Save Variable": "保存变量",
+    "Save Secret": "保存密钥",
+    "Untitled project": "未命名项目",
+    "Also saved in ": "同时保存在 ",
+    "Failed to save credential.": "保存凭据失败。",
+    "Failed to delete credential.": "删除凭据失败。",
+    "No environment variables saved for this project yet.": "此项目尚未保存任何环境变量。",
+    "No network secrets saved for this project yet.": "此项目尚未保存任何网络密钥。",
+    "Configure": "配置",
+    "Replace": "替换",
+    "Saved in unavailable projects": "保存在不可用的项目中",
+    "Configure ": "配置 ",
+    "Replace ": "替换 ",
+    "Environment error": "环境错误",
+    "Dismiss error": "关闭错误",
+    "Loading...": "正在加载...",
+    "Saved securely. Secret values are hidden after saving.": "已安全保存。密钥值在保存后将被隐藏。",
+    "Deleted environment variables cannot be recovered.": "已删除的环境变量无法恢复。",
+    "Deleted secrets cannot be recovered.": "已删除的密钥无法恢复。",
+    "Setup script": "初始化脚本",
+    "Command setup script": "命令初始化脚本",
+    "A bash script run in your cloud environment after cloning repositories (or configure interactively in chat with /env-setup).": "在云环境中克隆仓库后运行的 bash 脚本（也可在聊天中使用 /env-setup 进行交互式配置）。",
+    "A bash script run in your cloud environment after cloning repositories.": "在云环境中克隆仓库后运行的 bash 脚本。",
+    "A shell setup script run before every command the agent executes in this project. Overrides the global script.": "在此项目中每次执行代理命令前运行的 shell 初始化脚本。将覆盖全局脚本。",
+    "A shell setup script run before every command the agent executes.": "在代理执行每条命令前运行的 shell 初始化脚本。",
+    "example:\nnpm ci && npm run build": "示例：\nnpm ci && npm run build",
+    "example:\nsource ~/.jetski_shell_setup": "示例：\nsource ~/.jetski_shell_setup",
+    "Resources": "资源",
+    "No resources added yet.": "尚未添加任何资源。",
+    "No folders added yet.": "尚未添加任何文件夹。",
+    "Console Telemetry": "控制台遥测",
+    "Print telemetry to the console": "将遥测信息输出到控制台",
+    "Logs each telemetry event to the browser's DevTools console as it fires, with the click or key that caused it. Stays on across reloads until you turn it off.": "在每个遥测事件触发时，连同引发该事件的点击或按键一并记录到浏览器 DevTools 控制台。重新加载后仍保持开启，直至手动关闭。",
+    "Turn on a flag you don't have": "启用您尚未拥有的标志",
+    "Custom flag to turn on": "要启用的自定义标志",
+    "gates ": "控制 ",
+    "forced on": "强制开启",
+    "forced off": "强制关闭",
+    "Custom Flags": "自定义标志",
+    "Reset overrides": "重置覆盖设置",
+    "No matching flags": "没有匹配的标志",
+    "This client was started with no custom flags.": "此客户端启动时未指定自定义标志。",
+    "No custom flag matches your search.": "没有匹配您搜索的自定义标志。",
+    "Unknown": "未知",
+    "External": "外部用户",
+    "Enterprise": "企业用户",
+    "Auto (detected)": "自动（检测）",
+    "Feature Environment Override": "功能环境覆盖",
+    "Override feature environment": "覆盖功能环境",
+    "When enabled, the values below replace the auto-detected OS, host, and user type used for feature gating.": "启用后，下方的值将替代自动检测的操作系统、宿主环境和用户类型，用于功能开关控制。",
+    "Operating system": "操作系统",
+    "Simulate running on a different OS.": "模拟在其他操作系统上运行。",
+    "Host environment": "宿主环境",
+    "Simulate a different host (Electron, desktop or mobile Web, Extension, remote control, or installed PWA).": "模拟其他宿主环境（Electron、桌面或移动 Web、扩展、远程控制或已安装的 PWA）。",
+    "User type": "用户类型",
+    "Simulate a different user cohort (Google, External, Enterprise).": "模拟其他用户群体（Google、外部用户、企业用户）。",
+    "Type a voice variant name, such as rev27.": "输入语音变体名称，例如 rev27。",
+    "Voice engine": "语音引擎",
+    "Voice engine address": "语音引擎地址",
+    "Workspace URI Switcher": "工作区 URI 切换器",
+    "Workspace URI query parameter": "工作区 URI 查询参数",
+    "Sets the `workspaceUri` URL parameter and reloads, repointing the active workspace. Pick a folder from an existing project or enter a custom URI (e.g. file:///path/to/workspace).": "设置 `workspaceUri` URL 参数并重新加载，以重新指向活动工作区。请从现有项目中选择文件夹，或输入自定义 URI（例如 file:///path/to/workspace）。",
+    "Select or enter a workspace URI": "选择或输入工作区 URI",
+    "Workspace URI to switch to": "要切换到的工作区 URI",
+    "Workspace folder suggestions": "工作区文件夹建议",
+    "No matching project folders. Apply to use the custom URI.": "没有匹配的项目文件夹。点击应用以使用自定义 URI。",
+    "Developer-only tools. These settings do not affect other users.": "仅限开发者使用的工具。这些设置不会影响其他用户。",
+    "Please describe the issue in detail. The more actionable your feedback, the quicker our team can address your request. Some helpful information includes:": "请详细描述该问题。您的反馈越具体、越具可操作性，我们的团队就能越快处理您的请求。以下是一些有帮助的信息：",
+    "Please describe the feature you'd like to see. The more detailed the requirements, the easier it will be for our team to incorporate your ideas. Some helpful information includes:": "请描述您希望看到的功能。需求越详细，我们的团队就越容易采纳您的建议。以下是一些有帮助的信息：",
+    "What is missing in your workflow": "您的工作流中缺少什么",
+    "What you would like to see to address this gap in your workflow": "您希望添加什么来弥补工作流中的这一空缺",
+    "How this feature would help you and other users": "此功能将如何帮助您和其他用户",
+    "Please describe your auth or billing issue. More details will help our support team resolve your issue quicker. Some helpful information includes:": "请描述您的认证或计费问题。提供更多细节有助于我们的支持团队更快解决您的问题。以下是一些有帮助的信息：",
+    "What quota or feature is being incorrectly limited": "哪个配额或功能被错误地限制",
+    "What functionality you expect your account tier to have available that is missing": "您认为当前账号等级应具备但缺失的功能",
+    "Any error messages seen when trying to log in": "尝试登录时看到的任何错误消息",
+    "Use this form if you cannot connect to Remote Control. If your instance is already connected and you are experiencing issues in the browser, report directly from the Remote Control web page so that relevant logs are included. Some helpful information includes:": "如果您无法连接到远程控制，请使用此表单。如果您的实例已连接且在浏览器中遇到问题，请直接从远程控制网页提交报告，以便附带相关日志。以下是一些有帮助的信息：",
+    "Whether it never connects or is intermittent/flaky": "是一直无法连接，还是间歇性/不稳定",
+    "Did restarting the desktop app help?": "重启桌面应用是否有帮助？",
+    "For any feedback that does not fit into the above categories.": "适用于不属于上述类别的任何反馈。",
+    "Describe the bug you encountered...": "描述您遇到的 Bug...",
+    "Describe the feature you would like to see...": "描述您希望看到的功能...",
+    "Describe your auth or billing issue...": "描述您的认证或计费问题...",
+    "Describe your Remote Control issue...": "描述您的远程控制问题...",
+    "Enter your feedback here...": "在此输入您的反馈...",
+    "An error occurred while submitting your feedback. Please try again.": "提交反馈时出错，请重试。",
+    "Thank you! Your feedback has been submitted successfully.": "谢谢！您的反馈已成功提交。",
+    "Join the Google Chat space": "加入 Google Chat 空间",
+    "Ask questions, report issues, and discuss features": "提问、报告问题并讨论功能",
+    "Please list the steps to reproduce the issue": "请列出复现该问题的步骤",
+    "Screenshot must be under 10 MB": "截图必须小于 10 MB",
+    "Send feedback with your account": "使用您的账号发送反馈",
+    "Send feedback as ": "以此身份发送反馈：",
+    "Attaching logs requires an email address": "附加日志需要提供电子邮件地址",
+    "Visit Legal Help to ask for content changes for legal reasons.": "访问法律帮助页面，因法律原因申请更改内容。",
+    "Conversation limit reached": "已达到对话数量上限",
+    "Failed to send side question": "发送侧边提问失败",
+    "Failed to start side question": "发起侧边提问失败",
+    "No agent client available to start conversation": "没有可用的智能体客户端来发起对话",
+    "Migrate your stuff?": "迁移您的配置和数据？",
+    "Bring rules, skills, MCP servers, and recent local chats from other coding apps into Antigravity.": "将其他编程应用中的规则、技能、MCP 服务器和近期本地对话导入到 Antigravity。",
+    "Could not scan local configurations. Try again.": "无法扫描本地配置，请重试。",
+    "No local Claude Code, OpenAI Codex, or Cursor configurations were found on this machine.": "在此设备上未找到本地 Claude Code、OpenAI Codex 或 Cursor 配置。",
+    "Apps": "应用",
+    "What to import": "导入内容",
+    "Skills & MCP": "技能与 MCP",
+    "Local chats": "本地对话",
+    "Import to Antigravity": "导入到 Antigravity",
+    "Importing…": "正在导入…",
+    "Import could not be completed. Review your selection and try again.": "无法完成导入。请检查所选内容后重试。",
+    "Import complete": "导入完成",
+    "Back to Home": "返回首页",
+    "Import more": "继续导入",
+    "Background tasks and terminals agents left running, across all conversations.": "跨所有对话中由智能体留下的正在运行的后台任务和终端。",
+    "Nothing is running right now": "当前没有正在运行的任务",
+    "Select all in ": "全选 ",
+    "Stopping…": "正在停止…",
+    "Select Google Drive files or folders": "选择 Google Drive 文件或文件夹",
+    "Loading resources...": "正在加载资源...",
+    "Not connected": "未连接",
+    "Filter resources...": "筛选资源...",
+    "No matching resources found.": "未找到匹配的资源。",
+    "Missing a repository? Configure on GitHub": "缺少仓库？前往 GitHub 配置",
+    "Upload Files": "上传文件",
+    "Folder doesn't exist": "文件夹不存在",
+    "Cannot parse folder URI.": "无法解析文件夹 URI。",
+    "Work in Google3. Create conversations in new and existing workspaces.": "在 Google3 中工作，于新建或现有工作区中创建对话。",
+    "Remove resource": "移除资源",
+    "No project selected": "未选择项目",
+    "Couldn't trust this folder.": "无法信任此文件夹。",
+    "Couldn't untrust this folder.": "无法取消信任此文件夹。",
+    "Untrust": "取消信任",
+    "Trust": "信任",
+    "Trusted (inherited)": "已信任（继承）",
+    "Trusted": "已信任",
+    "Not trusted": "未信任",
+    "Add Resource": "添加资源",
+    "Failed to save project: ": "保存项目失败：",
+    "Agent settings and permissions for conversations outside of workspaces.": "工作区外对话的智能体设置和权限。",
+    "Settings for conversations outside of workspaces.": "工作区外对话的设置。",
+    "Settings for conversations outside of projects.": "项目外对话的设置。",
+    "A workspace with this name already exists.": "已存在同名工作区。",
+    "A project with this name already exists.": "已存在同名项目。",
+    "Manage workspace resources.": "管理工作区资源。",
+    "Manage workspace folders.": "管理工作区文件夹。",
+    "Manage project resources.": "管理项目资源。",
+    "Manage project folders.": "管理项目文件夹。",
+    "Manage workspace resources, agent settings, and permissions.": "管理工作区资源、智能体设置和权限。",
+    "Manage workspace folders, agent settings, and permissions.": "管理工作区文件夹、智能体设置和权限。",
+    "Manage project resources, agent settings, and permissions.": "管理项目资源、智能体设置和权限。",
+    "Manage workspace resources and settings.": "管理工作区资源和设置。",
+    "Manage workspace folders and settings.": "管理工作区文件夹和设置。",
+    "Manage project resources and settings.": "管理项目资源和设置。",
+    "Manage project folders and settings.": "管理项目文件夹和设置。",
+    "Manage workspace agent settings and permissions.": "管理工作区智能体设置和权限。",
+    "Manage project agent settings and permissions.": "管理项目智能体设置和权限。",
+    "Manage workspace settings.": "管理工作区设置。",
+    "Manage project settings.": "管理项目设置。",
+    "This workspace isn't available here right now.": "此工作区当前在此处不可用。",
+    "This project isn't available here right now.": "此项目当前在此处不可用。",
+    "Failed to delete workspace: ": "删除工作区失败：",
+    "Failed to delete project: ": "删除项目失败：",
+    "Duplicate workspace name": "工作区名称重复",
+    "Duplicate project name": "项目名称重复",
+    "Failed to save project settings: ": "保存项目设置失败：",
+    "Failed to save project permissions: ": "保存项目权限失败：",
+    "No project selected or project management not available.": "未选择项目或项目管理功能不可用。",
+    "Edit workspace name": "编辑工作区名称",
+    "Edit project name": "编辑项目名称",
+    "All Workspaces": "所有工作区",
+    "No settings match ": "没有匹配的设置：",
+    "Upload Debug Bundle": "上传调试包",
+    "Code Preview": "代码预览",
+    "Background color picker": "背景色选择器",
+    "Foreground color picker": "前景色选择器",
+    "Accent color picker": "强调色选择器",
+    "Auto needs the terminal sandbox, which isn't available on this host.": "自动模式需要终端沙箱支持，当前主机暂不可用。",
+    "your Google AI Studio key": "您的 Google AI Studio 密钥",
+    "to use Gemini models at API pricing for chats on this computer.": "，即可在此电脑上按 API 定价使用 Gemini 模型进行对话。",
+    "Visit": "访问",
+    "Legal Help": "法律帮助",
+    "to ask for content changes for legal reasons.": "以因法律原因请求更改内容。",
+    "Application Menu": "应用菜单"
   },
   "reverse_map": {
     "始终询问": "Always Ask",
@@ -2033,7 +2712,50 @@
     "需要审查": "Require Review",
     "在沙箱中执行": "Proceed in Sandbox",
     "启用沙箱模式 (预览)": "Enable Sandbox Mode (Preview)",
-    "启用沙箱模式": "Enable Sandbox Mode"
+    "启用沙箱模式": "Enable Sandbox Mode",
+    "铺满": "Fill",
+    "侧边面板": "Side Panel",
+    "底部面板": "Bottom Panel",
+    "VS Code 默认": "VS Code Default",
+    "Antigravity (AGY) 风格": "Antigravity (AGY) Style",
+    "自动检测（浏览器默认）": "Auto-detect (browser defaults)",
+    "当前工具调用结束后发送。": "Send after the current tool call.",
+    "按 Enter 发送，按 Shift+Enter 换行。": "Press Enter to send, Shift+Enter for a new line.",
+    "按 Ctrl+Enter 发送，按 Enter 换行。": "Press Ctrl+Enter to send, Enter for a new line.",
+    "按 Cmd+Enter 发送，按 Enter 换行。": "Press Cmd+Enter to send, Enter for a new line.",
+    "单击": "Click",
+    "中键点击": "Middle Click",
+    "清晰友好": "Clear and friendly",
+    "自信清晰": "Confident and clear",
+    "温暖亲切": "Warm and engaging",
+    "温和易近": "Warm and approachable",
+    "低沉柔和": "Deep and velvety",
+    "轻快精准": "Light and precise",
+    "询问": "Ask",
+    "自动": "Auto",
+    "阻止": "Block",
+    "每日": "Daily",
+    "每周": "Weekly",
+    "工具调用前 (Pre Tool Use)": "Pre Tool Use",
+    "工具调用后 (Post Tool Use)": "Post Tool Use",
+    "模型调用前 (Pre Invocation)": "Pre Invocation",
+    "模型调用后 (Post Invocation)": "Post Invocation",
+    "全部工具 (*)": "All tools (*)",
+    "在沙箱中运行命令，敏感操作前询问。": "Run commands in sandbox; ask before sensitive operations.",
+    "自动决定是否执行命令。": "Automatically decide if commands run.",
+    "自动（检测）": "Auto (detected)",
+    "未知": "Unknown",
+    "外部用户": "External",
+    "企业用户": "Enterprise",
+    "全局（所有项目）": "Global (all projects)",
+    "自定义请求头": "Custom Header",
+    "网络密钥": "Network Secret",
+    "环境变量": "Environment Variable",
+    "订阅制": "Subscription",
+    "按量付费": "Pay As You Go",
+    "已信任": "Trusted",
+    "未信任": "Not trusted",
+    "已信任（继承）": "Trusted (inherited)"
   },
   "regex_rules": [
     {
@@ -2387,10 +3109,804 @@
     {
       "pattern": "Type\\s+/\\s+and select\\s+([a-zA-Z0-9_-]+)\\s+to have the agent generate a plan\\.?",
       "replacement": "输入 / 并选择 $1 让智能体生成计划。"
+    },
+    {
+      "pattern": "^Select Sidebar Item\\s+(\\d+)$",
+      "replacement": "选择侧栏第 $1 项"
+    },
+    {
+      "pattern": "^Conflicts with \"(.+)\" \\(press Enter to replace\\)$",
+      "replacement": "与“$1”冲突（按 Enter 替换）"
+    },
+    {
+      "pattern": "^Conflicts with \"(.+)\" \\((.+)\\)$",
+      "replacement": "与“$1”冲突（$2）"
+    },
+    {
+      "pattern": "^Conflicts with \"(.+)\"$",
+      "replacement": "与“$1”冲突"
+    },
+    {
+      "pattern": "^Conflict: also assigned to\\s+(.+)$",
+      "replacement": "冲突：同时已分配给 $1"
+    },
+    {
+      "pattern": "^Recording shortcut for\\s+(.+)\\.\\s+Press keys to bind, Enter to save, Escape to cancel\\.$",
+      "replacement": "正在为“$1”录制快捷键。请按下要绑定的按键，按 Enter 保存，按 Esc 取消。"
+    },
+    {
+      "pattern": "^Reset\\s+(.+)\\s+to default$",
+      "replacement": "将 $1 重置为默认"
+    },
+    {
+      "pattern": "^Add shortcut for\\s+(.+)$",
+      "replacement": "为 $1 添加快捷键"
+    },
+    {
+      "pattern": "^Remove shortcut\\s+(.+)\\s+for\\s+(.+)$",
+      "replacement": "移除 $2 的快捷键 $1"
+    },
+    {
+      "pattern": "^Shortcut\\s+(.+)\\s+for\\s+(.+)$",
+      "replacement": "$2 的快捷键 $1"
+    },
+    {
+      "pattern": "^Inspect live bindings for\\s+(.+)$",
+      "replacement": "检查 $1 的实时键位绑定"
+    },
+    {
+      "pattern": "^Inspect live bindings\\s*(?:\\.\\.\\.|…)$",
+      "replacement": "检查实时键位绑定…"
+    },
+    {
+      "pattern": "^Inspect live bindings$",
+      "replacement": "检查实时键位绑定"
+    },
+    {
+      "pattern": "^No matching languages for \"(.+)\"$",
+      "replacement": "未找到匹配“$1”的语言"
+    },
+    {
+      "pattern": "^No matching languages for “(.+)”$",
+      "replacement": "未找到匹配“$1”的语言"
+    },
+    {
+      "pattern": "^No settings match\\s+“(.+)”$",
+      "replacement": "未找到匹配“$1”的设置"
+    },
+    {
+      "pattern": "^No settings match\\s+\"(.+)\"$",
+      "replacement": "未找到匹配“$1”的设置"
+    },
+    {
+      "pattern": "^(\\d+)\\s+results?$",
+      "replacement": "$1 条结果"
+    },
+    {
+      "pattern": "^Version\\s+(.+)$",
+      "replacement": "版本 $1"
+    },
+    {
+      "pattern": "^(.+)\\s+Sends immediately$",
+      "replacement": "$1 立即发送"
+    },
+    {
+      "pattern": "^(\\s*)Sends immediately$",
+      "replacement": "$1立即发送"
+    },
+    {
+      "pattern": "^(.+)\\s+Queues after the turn$",
+      "replacement": "$1 在当前轮次后排队发送"
+    },
+    {
+      "pattern": "^(\\s*)Queues after the turn$",
+      "replacement": "$1在当前轮次后排队发送"
+    },
+    {
+      "pattern": "^(.+)\\s+On empty prompt, sends next in queue$",
+      "replacement": "$1 输入框为空时，发送队列中的下一条"
+    },
+    {
+      "pattern": "^(\\s*)On empty prompt, sends next in queue$",
+      "replacement": "$1输入框为空时，发送队列中的下一条"
+    },
+    {
+      "pattern": "^(.+)\\s+\\(experimental\\)$",
+      "replacement": "$1（实验性）"
+    },
+    {
+      "pattern": "^\\s*\\(experimental\\)$",
+      "replacement": "（实验性）"
+    },
+    {
+      "pattern": "^(.+)\\s+\\(disabled by admin\\)$",
+      "replacement": "$1（已被管理员禁用）"
+    },
+    {
+      "pattern": "^\\s*\\(disabled by admin\\)$",
+      "replacement": "（已被管理员禁用）"
+    },
+    {
+      "pattern": "^Before\\s+(.+)$",
+      "replacement": "修改前 $1"
+    },
+    {
+      "pattern": "^After\\s+(.+)$",
+      "replacement": "修改后 $1"
+    },
+    {
+      "pattern": "^Line\\s+(\\d+)\\s*→\\s*(\\d+)$",
+      "replacement": "第 $1 行 → 第 $2 行"
+    },
+    {
+      "pattern": "^\\+(\\d+)\\s+more\\s+lines?$",
+      "replacement": "还有 $1 行"
+    },
+    {
+      "pattern": "^(\\d+)\\s+calls?\\s*·\\s*(.+)$",
+      "replacement": "$1 次通话 · $2"
+    },
+    {
+      "pattern": "^This deletes\\s+(\\d+)\\s+call recordings?\\s*\\((.+)\\)\\s+from your machine\\. You can't undo this\\.$",
+      "replacement": "此操作将从你的设备删除 $1 条通话录音（$2），且无法撤销。"
+    },
+    {
+      "pattern": "^Deleted\\s+(\\d+)\\s+recordings?\\s*\\((.+)\\)$",
+      "replacement": "已删除 $1 条录音（$2）"
+    },
+    {
+      "pattern": "^Deleted\\s+(\\d+)\\s+recordings?$",
+      "replacement": "已删除 $1 条录音"
+    },
+    {
+      "pattern": "^Failed to delete recordings:\\s*(.+)$",
+      "replacement": "删除录音失败：$1"
+    },
+    {
+      "pattern": "^(.+),\\s*voice\\s+(\\d+)\\s+of\\s+(\\d+)$",
+      "replacement": "$1，第 $2 个音色（共 $3 个）"
+    },
+    {
+      "pattern": "^voice\\s+(\\d+)\\s+of\\s+(\\d+)$",
+      "replacement": "第 $1 个音色（共 $2 个）"
+    },
+    {
+      "pattern": "^Give each Best of N fork its own clone of your Git repository instead of a copy-on-write overlay\\. Each fork is then a real repository, so commits it makes are kept when you choose it as the winner\\. Forks take longer to create, and the wait grows with the size of your repository\\. See (.+)\\.$",
+      "replacement": "为每个 Best of N 分支创建独立的 Git 仓库克隆，而不是写时复制覆盖层。每个分支都是真实的仓库，因此在选为优胜方案后会保留其提交记录。但创建分支的耗时更长，且等待时间会随仓库体积增加。详情请参见 $1。"
+    },
+    {
+      "pattern": "^Powered by Gemini Live\\s*·\\s*You can change this in\\s+Settings\\s+later\\.$",
+      "replacement": "由 Gemini Live 驱动 · 稍后可在“设置”中更改。"
+    },
+    {
+      "pattern": "^Available AI credits:\\s*(.+)$",
+      "replacement": "可用 AI 额度：$1"
+    },
+    {
+      "pattern": "^When toggled on, (.+) will use your AI credits to fulfill model requests once you're out of model quota\\. (.+) will always use your model quota first before using AI credits\\.$",
+      "replacement": "开启后，当模型配额用尽时，$1 将使用你的 AI 额度处理模型请求。$2 会始终优先使用你的模型配额，再使用 AI 额度。"
+    },
+    {
+      "pattern": "^Modified in (\\d+) projects?$",
+      "replacement": "已在 $1 个项目中修改"
+    },
+    {
+      "pattern": "^Modified in (.+)$",
+      "replacement": "已在 $1 中修改"
+    },
+    {
+      "pattern": "^Controls permissions for (.+) conversations\\.$",
+      "replacement": "控制 $1 对话的权限。"
+    },
+    {
+      "pattern": "^Configure what the agent can do in local and (.+) conversations\\.$",
+      "replacement": "配置智能体在本地和 $1 对话中可执行的操作。"
+    },
+    {
+      "pattern": "^This project was created for the (.+) automation\\.$",
+      "replacement": "此项目是为 $1 自动化任务创建的。"
+    },
+    {
+      "pattern": "^Changes take effect after relaunching (.+)\\.$",
+      "replacement": "更改将在重启 $1 后生效。"
+    },
+    {
+      "pattern": "^Failed to relaunch (.+)\\. Please relaunch manually\\.$",
+      "replacement": "重启 $1 失败，请手动重启。"
+    },
+    {
+      "pattern": "^Saved Gemini API key ending in (.+)$",
+      "replacement": "已保存尾号为 $1 的 Gemini API 密钥"
+    },
+    {
+      "pattern": "^This will restore your (.+) back to 100% using your soonest-expiring banked reset \\((.+), expires (.+)\\)\\. You will have (\\d+) banked resets? remaining afterwards\\.$",
+      "replacement": "这将使用你最早到期的备用重置额度（$2，到期时间：$3）将你的 $1 恢复至 100%。之后你将剩余 $4 次备用重置额度。"
+    },
+    {
+      "pattern": "^This will restore your (.+) back to 100% using your banked reset \\((.+), expires (.+)\\)\\. You will have no banked resets remaining afterwards\\.$",
+      "replacement": "这将使用你的备用重置额度（$2，到期时间：$3）将你的 $1 恢复至 100%。之后你将不再剩余备用重置额度。"
+    },
+    {
+      "pattern": "^This will restore your (.+) back to 100% using your soonest-expiring banked reset \\((.+)\\)\\. You will have (\\d+) banked resets? remaining afterwards\\.$",
+      "replacement": "这将使用你最早到期的备用重置额度（$2）将你的 $1 恢复至 100%。之后你将剩余 $3 次备用重置额度。"
+    },
+    {
+      "pattern": "^This will restore your (.+) back to 100% using your banked reset \\((.+)\\)\\. You will have no banked resets remaining afterwards\\.$",
+      "replacement": "这将使用你的备用重置额度（$2）将你的 $1 恢复至 100%。之后你将不再剩余备用重置额度。"
+    },
+    {
+      "pattern": "^Redeemed (.+)! (.+) (?:are|is) back to 100%\\.$",
+      "replacement": "已兑换 $1！$2 已恢复至 100%。"
+    },
+    {
+      "pattern": "^(.+) · Expires (.+) \\((.+) left\\)$",
+      "replacement": "$1 · 到期时间：$2（剩余 $3）"
+    },
+    {
+      "pattern": "^(\\d+)\\s+tools?\\s+enabled$",
+      "replacement": "已启用 $1 个工具"
+    },
+    {
+      "pattern": "^(\\d+)\\s+tools?\\s+disabled$",
+      "replacement": "已禁用 $1 个工具"
+    },
+    {
+      "pattern": "^(\\d+)\\s+cookies?$",
+      "replacement": "$1 个 Cookie"
+    },
+    {
+      "pattern": "^(\\d+(?:\\.\\d+)?)%\\s+left$",
+      "replacement": "剩余 $1%"
+    },
+    {
+      "pattern": "^(\\d+)\\s+left$",
+      "replacement": "剩余 $1"
+    },
+    {
+      "pattern": "^Imported (\\d+) cookies? for (.+) from Chrome (.+)\\. No cookies found for (.+) in Chrome\\.$",
+      "replacement": "已从 Chrome（$3）为 $2 导入 $1 个 Cookie。在 Chrome 中未找到 $4 的 Cookie。"
+    },
+    {
+      "pattern": "^Imported (\\d+) cookies? for (.+) from Chrome\\. No cookies found for (.+) in Chrome\\.$",
+      "replacement": "已从 Chrome 为 $2 导入 $1 个 Cookie。在 Chrome 中未找到 $3 的 Cookie。"
+    },
+    {
+      "pattern": "^Imported (\\d+) cookies? for (.+) from Chrome (.+)\\.$",
+      "replacement": "已从 Chrome（$3）为 $2 导入 $1 个 Cookie。"
+    },
+    {
+      "pattern": "^Imported (\\d+) cookies? for (.+) from Chrome\\.$",
+      "replacement": "已从 Chrome 为 $2 导入 $1 个 Cookie。"
+    },
+    {
+      "pattern": "^Imported (\\d+) cookies? for (\\d+) sites?; couldn't import (.+)\\.$",
+      "replacement": "已为 $2 个站点导入 $1 个 Cookie；无法导入 $3。"
+    },
+    {
+      "pattern": "^Imported (\\d+) cookies? from Chrome (.+)\\.$",
+      "replacement": "已从 Chrome（$2）导入 $1 个 Cookie。"
+    },
+    {
+      "pattern": "^Imported (\\d+) cookies? from Chrome\\.$",
+      "replacement": "已从 Chrome 导入 $1 个 Cookie。"
+    },
+    {
+      "pattern": "^Imported (\\d+) cookies?\\.$",
+      "replacement": "已导入 $1 个 Cookie。"
+    },
+    {
+      "pattern": "^Updated (\\d+) sites?; couldn't import (.+)\\.$",
+      "replacement": "已更新 $1 个站点；无法导入 $2。"
+    },
+    {
+      "pattern": "^Updated (\\d+) sites?\\. No cookies found for (.+) in Chrome\\.$",
+      "replacement": "已更新 $1 个站点。在 Chrome 中未找到 $2 的 Cookie。"
+    },
+    {
+      "pattern": "^Updated (\\d+) sites?\\.$",
+      "replacement": "已更新 $1 个站点。"
+    },
+    {
+      "pattern": "^No cookies found for (.+) in Chrome\\.$",
+      "replacement": "在 Chrome 中未找到 $1 的 Cookie。"
+    },
+    {
+      "pattern": "^Couldn't import cookies for (\\d+) sites?\\. Try again\\.$",
+      "replacement": "无法导入 $1 个站点的 Cookie，请重试。"
+    },
+    {
+      "pattern": "^Couldn't import cookies for (.+)\\. Try again\\.$",
+      "replacement": "无法导入 $1 的 Cookie，请重试。"
+    },
+    {
+      "pattern": "^Couldn't delete cookies for (.+)\\. Try again\\.$",
+      "replacement": "无法删除 $1 的 Cookie，请重试。"
+    },
+    {
+      "pattern": "^Import cookies for (.+)$",
+      "replacement": "导入 $1 的 Cookie"
+    },
+    {
+      "pattern": "^Update cookies for (.+)$",
+      "replacement": "更新 $1 的 Cookie"
+    },
+    {
+      "pattern": "^Delete cookies for (.+)$",
+      "replacement": "删除 $1 的 Cookie"
+    },
+    {
+      "pattern": "^Deleted cookies for (.+)$",
+      "replacement": "已删除 $1 的 Cookie"
+    },
+    {
+      "pattern": "^Chrome:\\s*(.+)$",
+      "replacement": "Chrome：$1"
+    },
+    {
+      "pattern": "^Chrome blocked cookie access while running\\. Open (.+) in Chrome, turn on remote debugging, then try again\\.$",
+      "replacement": "Chrome 运行时阻止了 Cookie 访问。请在 Chrome 中打开 $1，开启远程调试后重试。"
+    },
+    {
+      "pattern": "^Plugin:\\s*(.+)$",
+      "replacement": "插件：$1"
+    },
+    {
+      "pattern": "^Build with (.+) Plugins$",
+      "replacement": "使用 $1 插件构建"
+    },
+    {
+      "pattern": "^Plugins are packaged collections of skills and MCPs to help the Agent in (.+) work with Google developer products\\. You can always change your choices in Settings\\.$",
+      "replacement": "插件是封装好的技能与 MCP 集合，用于帮助 $1 中的智能体协作使用 Google 开发者产品。你随时可以在设置中更改选择。"
+    },
+    {
+      "pattern": "^There are currently no Build with (.+) plugins available\\.$",
+      "replacement": "当前暂无可用的“使用 $1 构建”插件。"
+    },
+    {
+      "pattern": "^Disable (.+) tool for (.+)$",
+      "replacement": "禁用 $2 的 $1 工具"
+    },
+    {
+      "pattern": "^No MCP servers found for [“\"](.+)[”\"]$",
+      "replacement": "未找到匹配“$1”的 MCP 服务器"
+    },
+    {
+      "pattern": "^Error refreshing MCP servers:\\s*(.+)$",
+      "replacement": "刷新 MCP 服务器时出错：$1"
+    },
+    {
+      "pattern": "^Error:\\s*(.+)$",
+      "replacement": "错误：$1"
+    },
+    {
+      "pattern": "^Auth code for (.+)$",
+      "replacement": "$1 的授权码"
+    },
+    {
+      "pattern": "^No handlers configured for (.+)\\.$",
+      "replacement": "尚未为 $1 配置处理程序。"
+    },
+    {
+      "pattern": "^Add New Handler to (.+)$",
+      "replacement": "为 $1 添加新处理程序"
+    },
+    {
+      "pattern": "^Handler #(\\d+)$",
+      "replacement": "处理程序 #$1"
+    },
+    {
+      "pattern": "^Failed to save cloud permission settings:\\s*(.+)$",
+      "replacement": "保存云端权限设置失败：$1"
+    },
+    {
+      "pattern": "^Failed to load (.+):\\s*(.+)$",
+      "replacement": "加载 $1 失败：$2"
+    },
+    {
+      "pattern": "^Failed to save (.+):\\s*(.+)$",
+      "replacement": "保存 $1 失败：$2"
+    },
+    {
+      "pattern": "^Hook will only trigger if the tool name matches (.+) or (.+)\\.$",
+      "replacement": "仅当工具名称匹配 $1 或 $2 时触发钩子。"
+    },
+    {
+      "pattern": "^Hook will only trigger if the tool name matches (.+)\\.$",
+      "replacement": "仅当工具名称匹配 $1 时触发钩子。"
+    },
+    {
+      "pattern": "^Hook will only trigger if the tool name starts with (.+)\\.$",
+      "replacement": "仅当工具名称以 $1 开头时触发钩子。"
+    },
+    {
+      "pattern": "^Browser tools \\((.+)\\)$",
+      "replacement": "浏览器工具 ($1)"
+    },
+    {
+      "pattern": "^Are you sure you want to delete the hook [“\"](.+)[”\"]\\?$",
+      "replacement": "确定要删除钩子“$1”吗？"
+    },
+    {
+      "pattern": "^Opened from (.+) — edits here update the single shared list\\.$",
+      "replacement": "从 $1 打开 — 此处的编辑会更新同一份共享列表。"
+    },
+    {
+      "pattern": "^No sites match [“\"](.+)[”\"]\\.$",
+      "replacement": "没有匹配“$1”的站点。"
+    },
+    {
+      "pattern": "^Powered by Gemini Live · You can change this in (.+) later\\.$",
+      "replacement": "由 Gemini Live 提供支持 · 你稍后可在 $1 中更改。"
+    },
+    {
+      "pattern": "^Your plan: (.+) \\(ADC\\)$",
+      "replacement": "您的方案：$1（ADC）"
+    },
+    {
+      "pattern": "^Your plan: (.+)$",
+      "replacement": "您的方案：$1"
+    },
+    {
+      "pattern": "^Organization: (.+)$",
+      "replacement": "组织：$1"
+    },
+    {
+      "pattern": "^Project ID: (.+)$",
+      "replacement": "项目 ID：$1"
+    },
+    {
+      "pattern": "^Location: (.+)$",
+      "replacement": "位置：$1"
+    },
+    {
+      "pattern": "^Expires in (.+)$",
+      "replacement": "将在 $1 后过期"
+    },
+    {
+      "pattern": "^When toggled on, (.+) collects usage data to help Google enhance performance and features\\.$",
+      "replacement": "开启后，$1 会收集使用数据，以帮助 Google 改进性能和功能。"
+    },
+    {
+      "pattern": "^Receive product updates, tips, and promotions from Google (.+) via email\\.$",
+      "replacement": "通过电子邮件接收来自 Google $1 的产品更新、使用技巧和促销信息。"
+    },
+    {
+      "pattern": "^Configure remote control, network secrets, environment variables, and runtime settings for your local and (.+) environments\\.$",
+      "replacement": "配置本地与 $1 环境的远程控制、网络密钥、环境变量及运行时设置。"
+    },
+    {
+      "pattern": "^Bring rules, skills, MCP servers, and recent local chats from other coding apps into (.+)\\.$",
+      "replacement": "将其他编程应用中的规则、技能、MCP 服务器和近期本地对话导入到 $1。"
+    },
+    {
+      "pattern": "^Found (.+) on this computer\\.$",
+      "replacement": "在此电脑上发现 $1。"
+    },
+    {
+      "pattern": "^No settings match [“\"](.+)[”\"]$",
+      "replacement": "没有与“$1”匹配的设置"
+    },
+    {
+      "pattern": "^No settings match (.+)$",
+      "replacement": "没有与 $1 匹配的设置"
+    },
+    {
+      "pattern": "^(\\d+) results?$",
+      "replacement": "$1 条结果"
+    },
+    {
+      "pattern": "^(\\d+) items? selected$",
+      "replacement": "已选 $1 项"
+    },
+    {
+      "pattern": "^(\\d+) rule items? from selected apps$",
+      "replacement": "来自所选应用的 $1 条规则"
+    },
+    {
+      "pattern": "^(\\d+) skills?, MCP servers?, (?:or|and) tools? from selected apps$",
+      "replacement": "来自所选应用的 $1 个技能、MCP 服务器或工具"
+    },
+    {
+      "pattern": "^(\\d+) recent local sessions? from the last 30 days$",
+      "replacement": "过去 30 天内的 $1 个近期本地会话"
+    },
+    {
+      "pattern": "^(.+) · (\\d+) items? ready to import$",
+      "replacement": "$1 · $2 项可导入"
+    },
+    {
+      "pattern": "^Imported (\\d+) items? into Antigravity\\.$",
+      "replacement": "已将 $1 项导入到 Antigravity。"
+    },
+    {
+      "pattern": "^(\\d+) chats? (?:was|were) already imported and (?:was|were) skipped\\.$",
+      "replacement": "$1 个对话此前已导入，已跳过。"
+    },
+    {
+      "pattern": "^(\\d+) active conversations? and (\\d+) archived conversations?$",
+      "replacement": "$1 个活跃对话和 $2 个已归档对话"
+    },
+    {
+      "pattern": "^(\\d+) active conversations?$",
+      "replacement": "$1 个活跃对话"
+    },
+    {
+      "pattern": "^(\\d+) archived conversations?$",
+      "replacement": "$1 个已归档对话"
+    },
+    {
+      "pattern": "^Stop (\\d+) selected$",
+      "replacement": "停止所选的 $1 项"
+    },
+    {
+      "pattern": "^Stop (\\d+) items?\\?$",
+      "replacement": "停止 $1 项？"
+    },
+    {
+      "pattern": "^Stopping (\\d+) tasks?$",
+      "replacement": "正在停止 $1 个任务"
+    },
+    {
+      "pattern": "^Closed (\\d+) terminals?$",
+      "replacement": "已关闭 $1 个终端"
+    },
+    {
+      "pattern": "^(\\d+) items? could not be stopped: (.+)$",
+      "replacement": "$1 项无法停止：$2"
+    },
+    {
+      "pattern": "^(\\d+) selected$",
+      "replacement": "已选 $1 项"
+    },
+    {
+      "pattern": "^and (\\d+) more$",
+      "replacement": "以及另外 $1 项"
+    },
+    {
+      "pattern": "^Delete all (.+) data$",
+      "replacement": "删除所有 $1 数据"
+    },
+    {
+      "pattern": "^Delete All (.+) Data\\?$",
+      "replacement": "删除所有 $1 数据？"
+    },
+    {
+      "pattern": "^Permanently delete your (.+) conversations, projects, scheduled tasks, connected plugins and settings\\. Data in the desktop app and your Google account are not affected\\.$",
+      "replacement": "永久删除您的 $1 对话、项目、定时任务、已连接插件和设置。桌面应用中的数据和您的 Google 账号不受影响。"
+    },
+    {
+      "pattern": "^This permanently deletes all of your (.+) conversations, projects, scheduled tasks, connected plugins and settings, and stops any running (.+)\\. It can't be undone\\. Data in the desktop app and your Google account are not affected, and you can keep using (.+) afterwards\\.$",
+      "replacement": "这将永久删除您的所有 $1 对话、项目、定时任务、已连接插件和设置，并停止所有正在运行的 $2。此操作无法撤销。桌面应用中的数据和您的 Google 账号不受影响，之后您仍可继续使用 $3。"
+    },
+    {
+      "pattern": "^(.+) Data$",
+      "replacement": "$1 数据"
+    },
+    {
+      "pattern": "^Are you sure you want to delete the workspace (.+)\\?$",
+      "replacement": "确定要删除工作区 $1 吗？"
+    },
+    {
+      "pattern": "^Are you sure you want to delete the project (.+)\\?$",
+      "replacement": "确定要删除项目 $1 吗？"
+    },
+    {
+      "pattern": "^Are you sure you want to delete (.+)\\?$",
+      "replacement": "确定要删除 $1 吗？"
+    },
+    {
+      "pattern": "^This will permanently delete (.+) within it\\.$",
+      "replacement": "这将永久删除其中的 $1。"
+    },
+    {
+      "pattern": "^Also saved in (\\d+) projects?$",
+      "replacement": "同时保存在 $1 个项目中"
+    },
+    {
+      "pattern": "^Also saved in (.+)$",
+      "replacement": "同时保存在 $1 中"
+    },
+    {
+      "pattern": "^Trusted through (.+)$",
+      "replacement": "通过 $1 信任"
+    },
+    {
+      "pattern": "^Untrust (.+)$",
+      "replacement": "取消信任 $1"
+    },
+    {
+      "pattern": "^Trust (.+)$",
+      "replacement": "信任 $1"
+    },
+    {
+      "pattern": "^Select all in (.+)$",
+      "replacement": "全选 $1 中的内容"
+    },
+    {
+      "pattern": "^Add \\((.+)\\)$",
+      "replacement": "添加（$1）"
+    },
+    {
+      "pattern": "^Add (.+) resources$",
+      "replacement": "添加 $1 资源"
+    },
+    {
+      "pattern": "^Connect your account to browse (.+)\\.$",
+      "replacement": "连接您的账号以浏览 $1。"
+    },
+    {
+      "pattern": "^Connect (.+)$",
+      "replacement": "连接 $1"
+    },
+    {
+      "pattern": "^Replace environment variable: (.+)$",
+      "replacement": "替换环境变量：$1"
+    },
+    {
+      "pattern": "^Replace secret: (.+)$",
+      "replacement": "替换密钥：$1"
+    },
+    {
+      "pattern": "^Add environment variable: (.+)$",
+      "replacement": "添加环境变量：$1"
+    },
+    {
+      "pattern": "^Add network secret: (.+)$",
+      "replacement": "添加网络密钥：$1"
+    },
+    {
+      "pattern": "^Send feedback as (.+)$",
+      "replacement": "以 $1 身份发送反馈"
+    },
+    {
+      "pattern": "^Exited with code (.+)\\.$",
+      "replacement": "已退出，退出代码为 $1。"
+    },
+    {
+      "pattern": "^Failed to save project settings: (.+)$",
+      "replacement": "保存项目设置失败：$1"
+    },
+    {
+      "pattern": "^Failed to save project permissions: (.+)$",
+      "replacement": "保存项目权限失败：$1"
+    },
+    {
+      "pattern": "^Failed to save project: (.+)$",
+      "replacement": "保存项目失败：$1"
+    },
+    {
+      "pattern": "^Failed to delete workspace: (.+)$",
+      "replacement": "删除工作区失败：$1"
+    },
+    {
+      "pattern": "^Failed to delete project: (.+)$",
+      "replacement": "删除项目失败：$1"
+    },
+    {
+      "pattern": "^Failed to save (.+)$",
+      "replacement": "保存失败：$1"
+    },
+    {
+      "pattern": "^Failed to delete (.+)$",
+      "replacement": "删除失败：$1"
+    },
+    {
+      "pattern": "^Sign in from the (.+) panel\\.$",
+      "replacement": "请在 $1 面板中登录。"
+    },
+    {
+      "pattern": "^Sign in to use (.+)!$",
+      "replacement": "请登录以使用 $1！"
+    },
+    {
+      "pattern": "^Sign in to (.+)$",
+      "replacement": "登录到 $1"
+    },
+    {
+      "pattern": "^Open (.+) panel$",
+      "replacement": "打开 $1 面板"
+    },
+    {
+      "pattern": "^Learned for (.+) project$",
+      "replacement": "已为 $1 项目学习"
+    },
+    {
+      "pattern": "^Available for (.+) project$",
+      "replacement": "适用于 $1 项目"
+    },
+    {
+      "pattern": "^Managed by (.+)$",
+      "replacement": "由 $1 管理"
+    },
+    {
+      "pattern": "^Cannot add folder: \"([^\"]+)\" is not a valid folder location\\.$",
+      "replacement": "无法添加文件夹：“$1”不是有效的文件夹位置。"
+    },
+    {
+      "pattern": "^Failed to resolve folder: (.+) \\((.+)\\)$",
+      "replacement": "无法解析文件夹：$1（$2）"
+    },
+    {
+      "pattern": "^A project's private resources must all belong to one owner \\((.+)\\)\\.$",
+      "replacement": "项目的私有资源必须全部属于同一所有者（$1）。"
+    },
+    {
+      "pattern": "^Not referenced by any feature \\((.+)\\)$",
+      "replacement": "未被任何功能引用（$1）"
+    },
+    {
+      "pattern": "^gates (.+)$",
+      "replacement": "控制 $1"
+    },
+    {
+      "pattern": "^Project: (.+)$",
+      "replacement": "项目：$1"
+    },
+    {
+      "pattern": "^Plugin: (.+)$",
+      "replacement": "插件：$1"
+    },
+    {
+      "pattern": "^Environment variable \"([^\"]+)\" is reserved by the system and cannot be used\\. Choose a different key\\.$",
+      "replacement": "环境变量“$1”为系统保留名称，无法使用。请更换其他键名。"
+    },
+    {
+      "pattern": "^Environment variable \"([^\"]+)\" is reserved by the system and cannot be used\\. Choose a different name\\.$",
+      "replacement": "环境变量“$1”为系统保留名称，无法使用。请更换其他名称。"
+    },
+    {
+      "pattern": "^Environment variable \"([^\"]+)\" is already used by an Environment Variable \\(\"([^\"]+)\"\\) in this scope\\. Choose a different name or delete the existing credential\\.$",
+      "replacement": "环境变量“$1”已被当前作用域中的环境变量（“$2”）占用。请更换其他名称或删除现有凭据。"
+    },
+    {
+      "pattern": "^Environment variable \"([^\"]+)\" is already used by an Environment Variable in this scope\\. Choose a different name or delete the existing credential\\.$",
+      "replacement": "环境变量“$1”已被当前作用域中的环境变量占用。请更换其他名称或删除现有凭据。"
+    },
+    {
+      "pattern": "^Environment variable \"([^\"]+)\" is already used by a Network Secret \\(\"([^\"]+)\"\\) in this scope\\. Choose a different key or delete the existing credential\\.$",
+      "replacement": "环境变量“$1”已被当前作用域中的网络密钥（“$2”）占用。请更换其他键名或删除现有凭据。"
+    },
+    {
+      "pattern": "^Environment variable \"([^\"]+)\" is already used by a Network Secret in this scope\\. Choose a different key or delete the existing credential\\.$",
+      "replacement": "环境变量“$1”已被当前作用域中的网络密钥占用。请更换其他键名或删除现有凭据。"
+    },
+    {
+      "pattern": "^Environment variable \"([^\"]+)\" is already used by \"([^\"]+)\" in this scope\\. Choose a different key or replace the existing credential\\.$",
+      "replacement": "环境变量“$1”已被当前作用域中的“$2”占用。请更换其他键名或替换现有凭据。"
+    },
+    {
+      "pattern": "^Environment variable \"([^\"]+)\" is already used by another credential in this scope\\. Choose a different key or replace the existing credential\\.$",
+      "replacement": "环境变量“$1”已被当前作用域中的其他凭据占用。请更换其他键名或替换现有凭据。"
+    },
+    {
+      "pattern": "^Environment variable \"([^\"]+)\" is already used by \"([^\"]+)\" in this scope\\. Choose a different name or replace the existing credential\\.$",
+      "replacement": "环境变量“$1”已被当前作用域中的“$2”占用。请更换其他名称或替换现有凭据。"
+    },
+    {
+      "pattern": "^Environment variable \"([^\"]+)\" is already used by another credential in this scope\\. Choose a different name or replace the existing credential\\.$",
+      "replacement": "环境变量“$1”已被当前作用域中的其他凭据占用。请更换其他名称或替换现有凭据。"
+    },
+    {
+      "pattern": "^Key can only use letters, numbers, and underscores, and cannot start with a number or (.+)\\.$",
+      "replacement": "键名只能包含字母、数字和下划线，且不能以数字或 $1 开头。"
+    },
+    {
+      "pattern": "^Environment variable name can only use letters, numbers, and underscores, and cannot start with a number or (.+)\\.$",
+      "replacement": "环境变量名称只能包含字母、数字和下划线，且不能以数字或 $1 开头。"
     }
   ],
   "exemptions": [
     "it will fully refresh in",
     "limit, it will"
+  ],
+  "regex": [
+    {
+      "pattern": "Modified in (\\d+) (projects|项目列表)",
+      "replacement": "已在 $1 个项目中修改"
+    },
+    {
+      "pattern": "Type\\s+/\\s+and select\\s+([a-zA-Z0-9_-]+)\\s+to have the agent generate a plan\\.?",
+      "replacement": "输入 / 并选择 $1 让智能体生成计划。"
+    }
   ]
 }
