@@ -1,5 +1,8 @@
 # Google Antigravity 简体中文持久化汉化包 (`Gemini-zh-CN`)
 
+> [!NOTE]
+> **归档声明（2026-12-25）**：Google Antigravity 官方自 **`v2.43.0` / `v2.43.1`** 起已原生内置多语言支持（在 **Settings → Appearance → Language** 中直接选择 **Chinese (Simplified)** 即可）。本仓库功成身退，仅作历史版本与技术纪念归档，不再继续维护；若你已升级至 `v2.43.1+`，直接使用官方内置中文即可（曾安装本汉化包的用户可直接运行卸载还原脚本切回官方原版）。
+
 零依赖、双层 ASAR 持久化汉化方案：重启 / F5 刷新不失效、亮暗主题原生兼容、下拉菜单不假死，支持 **Antigravity AI 自动脱钩安装**与 **Windows 一键双击**。
 
 ---
